@@ -1,0 +1,82 @@
+/*
+  姓名：黄煜涵 | 学号：24002120519 |
+  时间：2026-11-20 | 大模型：DeepSeek-V4.1-Flash
+  说明：news.html 专用样式（新闻列表卡片）
+*/
+
+/* 列表页加宽 */
+.hyh_page--wide {
+  max-width: 1000px;
+}
+
+/* ---------- 新闻列表 ---------- */
+.hyh_news {
+  margin-top: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.hyh_news-item {
+  padding: 20px 22px;
+  border-radius: 16px;
+  border: 1px solid var(--hyh_line);
+  background: rgba(148, 163, 184, 0.05);
+  transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+}
+
+.hyh_news-item:hover {
+  transform: translateY(-2px);
+  border-color: rgba(94, 234, 212, 0.4);
+  background: rgba(94, 234, 212, 0.06);
+}
+
+.hyh_news-title {
+  font-size: 18px;
+  line-height: 1.45;
+  font-weight: 600;
+  color: var(--hyh_text);
+}
+
+.hyh_news-summary {
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--hyh_sub);
+}
+
+.hyh_news-meta {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 12px;
+  color: rgba(147, 163, 196, 0.75);
+}
+
+/* ---------- 状态提示 ---------- */
+.hyh_news-state {
+  padding: 24px 0;
+  text-align: center;
+  font-size: 14px;
+  color: var(--hyh_sub);
+}
+
+.hyh_news-state--error {
+  color: #fb7185;
+}
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 640px) {
+  .hyh_news-item {
+    padding: 16px 16px;
+  }
+
+  .hyh_news-title {
+    font-size: 16px;
+  }
+
+  .hyh_api-count {
+    margin-left: 0;
+  }
+}

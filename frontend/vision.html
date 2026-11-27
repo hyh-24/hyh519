@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<!--
+  姓名：黄煜涵 | 学号：24002120519 |
+  时间：2026-11-25 | 大模型：DeepSeek-V4.1-Flash
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>图像识别 · 黄煜涵 课程项目</title>
+  <link rel="stylesheet" href="./css/hyh_style.css" />
+  <link rel="stylesheet" href="./css/hyh_vision.css" />
+</head>
+<body>
+  <canvas id="hyh_canvas" class="hyh_canvas"></canvas>
+
+  <div class="hyh_page hyh_page--wide">
+    <header class="hyh_topbar">
+      <a class="hyh_back" href="./index.html">← 返回首页</a>
+      <span class="hyh_badge">图像识别</span>
+    </header>
+
+    <main class="hyh_card">
+      <p class="hyh_kicker">IMAGE UNDERSTANDING · VISION</p>
+      <h1 class="hyh_title">图像识别</h1>
+      <p class="hyh_subtitle">上传图片，由多模态大模型识别画面内容并返回中文描述</p>
+
+      <div class="hyh_api">
+        <span class="hyh_api-label">后端接口</span>
+        <a class="hyh_api-link" id="hyh_api_link" href="http://localhost:8519/api/vision" target="_blank" rel="noopener">/api/vision</a>
+        <span class="hyh_api-count" id="hyh_model_name">加载中…</span>
+      </div>
+
+      <section class="hyh_vision">
+        <div class="hyh_vision-layout">
+          <div class="hyh_vision-panel">
+            <div class="hyh_vision-panel-head">
+              <p class="hyh_vision-panel-title">上传图片</p>
+              <span class="hyh_vision-panel-tip">单张 ≤ 10MB</span>
+            </div>
+
+            <input
+              class="hyh_vision-input-file"
+              type="file"
+              id="hyh_vision_file"
+              accept="image/jpeg,image/png,image/webp,image/gif"
+            />
+            <label class="hyh_vision-preview" id="hyh_vision_drop" for="hyh_vision_file">
+              <div class="hyh_vision-placeholder" id="hyh_vision_placeholder">
+                <span class="hyh_vision-icon">＋</span>
+                <p class="hyh_vision-placeholder-title">点击选择或拖拽图片到此处</p>
+                <p class="hyh_vision-placeholder-tip">支持 JPG / PNG / WEBP / GIF</p>
+              </div>
+              <img class="hyh_vision-img" id="hyh_vision_img" alt="待识别图片预览" hidden />
+              <span class="hyh_vision-badge" id="hyh_vision_badge" hidden></span>
+            </label>
+
+            <p class="hyh_vision-selected" id="hyh_vision_selected">尚未选择图片</p>
+
+            <div class="hyh_vision-presets">
+              <button class="hyh_vision-preset hyh_vision-preset--active" type="button" data-prompt="detail">详细描述</button>
+              <button class="hyh_vision-preset" type="button" data-prompt="brief">简短概括</button>
+              <button class="hyh_vision-preset" type="button" data-prompt="text">提取文字</button>
+            </div>
+
+            <textarea
+              class="hyh_vision-prompt"
+              id="hyh_vision_prompt"
+              rows="3"
+              placeholder="可以补充识别要求，例如关注人物、场景或文字"
+            >请用中文详细描述这张图片：包括主要对象、场景、动作、颜色与构图；如果图片中包含文字，请原样列出文字内容。</textarea>
+
+            <button class="hyh_vision-btn" id="hyh_vision_btn" type="button" disabled>开始识别</button>
+            <p class="hyh_vision-status" id="hyh_vision_status"></p>
+          </div>
+
+          <div class="hyh_vision-panel hyh_vision-panel--result">
+            <div class="hyh_vision-panel-head">
+              <p class="hyh_vision-panel-title">识别结果</p>
+              <button class="hyh_vision-copy" id="hyh_vision_copy" type="button" disabled>复制</button>
+            </div>
+
+            <div class="hyh_vision-result" id="hyh_vision_result">
+              <div class="hyh_vision-placeholder hyh_vision-result-placeholder" id="hyh_vision_result_placeholder">
+                <p class="hyh_vision-placeholder-title">识别结果将显示在这里</p>
+                <p class="hyh_vision-placeholder-tip">上传图片后点击“开始识别”，模型会返回画面描述</p>
+              </div>
+
+              <div class="hyh_vision-loading" id="hyh_vision_loading" hidden>
+                <span class="hyh_vision-loading-dots"><i></i><i></i><i></i></span>
+                <span>模型正在识别图片…</span>
+              </div>
+
+              <div class="hyh_vision-result-body" id="hyh_vision_result_body" hidden>
+                <p class="hyh_vision-desc" id="hyh_vision_desc"></p>
+                <div class="hyh_vision-meta" id="hyh_vision_meta"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="hyh_footer">黄煜涵 · 24002120519 · 2026</footer>
+  </div>
+
+  <script src="./js/hyh_canvas.js"></script>
+  <script src="./js/hyh_vision.js"></script>
+</body>
+</html>

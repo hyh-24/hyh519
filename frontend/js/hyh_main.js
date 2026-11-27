@@ -22,7 +22,7 @@
     hyh_statusText.textContent = hyh_text;
   }
 
-  fetch('/api/health')
+  fetch('http://localhost:8519/api/health')
     .then(function (hyh_response) {
       return hyh_response.json();
     })
