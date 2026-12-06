@@ -1,0 +1,46 @@
+/*
+  iconfont 字体图标：本地 woff/ttf，无 CDN 依赖
+  作者：黄煜涵（hyh）  学号：24002120519  时间：2026-11
+*/
+@font-face {
+  font-family: "iconfont";
+  src: url("../fonts/iconfont.woff") format("woff"),
+    url("../fonts/iconfont.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* iconfont.hyh-cn 图标字体（本地化，离线可用） */
+.hyh-iconfont {
+  font-family: "iconfont" !important;
+  font-size: 16px;
+  font-style: normal;
+  line-height: 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.hyh-icon-fanhui:before { content: "\e608"; }
+.hyh-icon-xiangyou:before { content: "\e609"; }
+.hyh-icon-xiangxia:before { content: "\e605"; }
+.hyh-icon-shang:before { content: "\e663"; }
+.hyh-icon-sousuo:before { content: "\e645"; }
+.hyh-icon-shoucang1:before { content: "\e63a"; }
+.hyh-icon-shoucang2:before { content: "\e638"; }
+.hyh-icon-gerenzhanghu:before { content: "\e637"; }
+.hyh-icon-saoyisao:before { content: "\e66d"; }
+.hyh-icon-gouwuche:before { content: "\e618"; }
+.hyh-icon-guanbi:before { content: "\e60c"; }
+.hyh-icon-gengduo:before { content: "\e649"; }
+.hyh-icon-weixin:before { content: "\e653"; }
+.hyh-icon-xinjian:before { content: "\e639"; }
+.hyh-icon-huifu:before { content: "\e66c"; }
+.hyh-icon-lishi:before { content: "\e64b"; }
+.hyh-icon-shijian:before { content: "\e64d"; }
+.hyh-icon-gonggao:before { content: "\e652"; }
+.hyh-icon-jinggao:before { content: "\e601"; }
+.hyh-icon-suoding:before { content: "\e633"; }
+.hyh-icon-bianji:before { content: "\e636"; }
+.hyh-icon-fenxiang:before { content: "\e632"; }
+.hyh-icon-dianzan:before { content: "\e66b"; }

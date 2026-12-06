@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" fill="none">
+  <defs>
+    <linearGradient id="bagBrown" x1="70" y1="86" x2="172" y2="196" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#a9744a"/>
+      <stop offset=".45" stop-color="#8a5a36"/>
+      <stop offset="1" stop-color="#5f3b21"/>
+    </linearGradient>
+    <pattern id="mono" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(8)">
+      <g fill="none" stroke="#e8c88f" stroke-width=".8" opacity=".55">
+        <circle cx="6" cy="6" r="2.4"/>
+        <circle cx="17" cy="15" r="2.4"/>
+        <path d="M1 14l4-4M12 8l4-4M12 21l4-4M23 15l-4 4"/>
+      </g>
+    </pattern>
+    <linearGradient id="bagRim" x1="90" y1="96" x2="180" y2="180" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#2c1a0d" stop-opacity=".3"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="120" cy="204" rx="62" ry="8" fill="#0c0d14" opacity=".1"/>
+  <g>
+    <path d="M96 98V82c0-14 10.5-24 24-24s24 10 24 24v16" stroke="#7a4d2c" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <path d="M55 96h130l-9 88a14 14 0 0 1-14 12H78a14 14 0 0 1-14-12z" fill="url(#bagBrown)"/>
+    <path d="M55 96h130l-9 88a14 14 0 0 1-14 12H78a14 14 0 0 1-14-12z" fill="url(#mono)"/>
+    <path d="M55 96h130l-2 20H57z" fill="#5a3720" opacity=".35"/>
+    <path d="M55 96h130l-1.4 14H56.4z" fill="url(#bagRim)"/>
+    <path d="M42 96h156" stroke="#4d2f1a" stroke-width="3" stroke-linecap="round"/>
+    <rect x="106" y="108" width="28" height="20" rx="5" fill="#d9b06a"/>
+    <path d="M113 118h14" stroke="#8a5b2a" stroke-width="2.4" stroke-linecap="round"/>
+    <circle cx="120" cy="118" r="2.6" fill="#8a5b2a"/>
+  </g>
+</svg>
