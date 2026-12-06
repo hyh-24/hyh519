@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" fill="none">
+  <defs>
+    <linearGradient id="pinkBody" x1="78" y1="26" x2="166" y2="214" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ffe0e7"/>
+      <stop offset=".42" stop-color="#f9c5d0"/>
+      <stop offset="1" stop-color="#e7a2b2"/>
+    </linearGradient>
+    <linearGradient id="pinkRim" x1="166" y1="30" x2="176" y2="210" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#cf8b9c" stop-opacity=".35"/>
+    </linearGradient>
+    <radialGradient id="pinkGlow" cx="0" cy="0" r="1" gradientTransform="translate(100 66) rotate(48) scale(120)">
+      <stop stop-color="#fff" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="120" cy="217" rx="56" ry="8" fill="#0c0d14" opacity=".08"/>
+  <g transform="rotate(-7 120 120)">
+    <rect x="75" y="25" width="90" height="190" rx="23" fill="url(#pinkBody)"/>
+    <rect x="76.4" y="26.4" width="87.2" height="187.2" rx="21.8" stroke="url(#pinkRim)" stroke-width="1.3"/>
+    <rect x="75" y="25" width="90" height="190" rx="23" fill="url(#pinkGlow)"/>
+    <rect x="85" y="39" width="44" height="44" rx="13" fill="#f7cad5" stroke="#e0a7b5" stroke-width=".9"/>
+    <circle cx="98" cy="53" r="8.4" fill="#3b3240" stroke="#5b4e5e" stroke-width="1.4"/>
+    <circle cx="98" cy="53" r="3.1" fill="#8d829a"/>
+    <circle cx="118" cy="53" r="8.4" fill="#3b3240" stroke="#5b4e5e" stroke-width="1.4"/>
+    <circle cx="118" cy="53" r="3.1" fill="#8d829a"/>
+    <circle cx="98" cy="70" r="8.4" fill="#3b3240" stroke="#5b4e5e" stroke-width="1.4"/>
+    <circle cx="98" cy="70" r="3.1" fill="#8d829a"/>
+    <circle cx="115" cy="63" r="3" fill="#fff8e6"/>
+    <circle cx="120" cy="139" r="11" fill="none" stroke="#d596a7" stroke-width="1.6" opacity=".6"/>
+    <path d="M120 132.5c2.4 0 4 1.7 4 3.9 0 3-2.6 5.2-4 6.6-1.4-1.4-4-3.6-4-6.6 0-2.2 1.6-3.9 4-3.9z" fill="#d596a7" opacity=".55"/>
+    <rect x="84" y="188" width="72" height="3.4" rx="1.7" fill="#e3a4b4" opacity=".45"/>
+  </g>
+</svg>

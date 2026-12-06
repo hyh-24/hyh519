@@ -1,0 +1,8 @@
+node_modules/
+.env
+backend/uploads/
+npm-debug.log*
+.DS_Store
+.screenshots/
+.trae-html-share-packages/
+~$*

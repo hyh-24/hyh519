@@ -1,0 +1,87 @@
+/*
+  姓名：黄煜涵 | 学号：24002120519 |
+  时间：2026-11-25 | 大模型：DeepSeek-V4.1-Flash
+  说明：LLM 实践测试展示页样式
+*/
+
+.hyh_page--showcase {
+  max-width: 1180px;
+}
+
+.hyh_showcase {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.hyh_showcase-item {
+  display: flex;
+  flex-direction: column;
+  background: rgba(10, 16, 30, 0.55);
+  border: 1px solid var(--hyh_line);
+  border-radius: 18px;
+  overflow: hidden;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.hyh_showcase-item:hover {
+  border-color: rgba(94, 234, 212, 0.35);
+  transform: translateY(-2px);
+}
+
+.hyh_showcase-item--full {
+  grid-column: 1 / -1;
+}
+
+.hyh_showcase-link {
+  display: block;
+  background: #070c17;
+}
+
+.hyh_showcase-img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.hyh_showcase-body {
+  padding: 16px 18px 18px;
+}
+
+.hyh_showcase-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.hyh_showcase-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--hyh_text);
+}
+
+.hyh_showcase-tag {
+  flex-shrink: 0;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  padding: 3px 9px;
+  border-radius: 999px;
+  color: var(--hyh_accent);
+  background: rgba(94, 234, 212, 0.08);
+  border: 1px solid rgba(94, 234, 212, 0.28);
+}
+
+.hyh_showcase-desc {
+  margin-top: 8px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--hyh_sub);
+}
+
+@media (max-width: 860px) {
+  .hyh_showcase {
+    grid-template-columns: 1fr;
+  }
+}

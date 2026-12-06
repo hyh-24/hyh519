@@ -1,0 +1,161 @@
+﻿<!DOCTYPE html>
+<!--
+  商品详情页：按 URL 参数 id 渲染对应商品
+  作者：黄煜涵（hyh）  学号：24002120519  时间：2026-11
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>商品详情 - 转转</title>
+<link rel="stylesheet" href="assets/css/iconfont.css">
+<link rel="stylesheet" href="assets/css/huangyuhan.css">
+</head>
+<body>
+<div class="hyh-app" data-detail-page>
+
+  <main class="hyh-detail-main">
+    <!-- 商品主图 -->
+    <div class="hyh-detail-gallery">
+      <div class="hyh-gallery-status" data-statusbar="17:53"></div>
+      <img data-hero src="assets/img/tablet-silver.svg" alt="商品图片">
+
+      <div class="hyh-gallery-top">
+        <button class="hyh-g-back" data-back aria-label="返回"><span class="hyh-ico" data-ico="back"></span></button>
+        <div class="hyh-g-pill">库存仅此一件，先拍先得</div>
+        <div class="hyh-g-right">
+          <button class="hyh-g-round" data-toast="PK 比价：正在为你比对同款低价">PK</button>
+          <button class="hyh-g-round" data-toast="租赁：每月 ¥163 起">租</button>
+          <button class="hyh-g-round" data-toast="更多操作">···<span class="hyh-num">16</span></button>
+        </div>
+      </div>
+
+      <div class="hyh-live-float">
+        <div class="hyh-mini"><span class="hyh-ico" data-ico="play"></span></div>
+        <span>直播中</span>
+      </div>
+
+      <div class="hyh-g-count" data-d-count>实拍1/11</div>
+    </div>
+
+    <div class="hyh-detail-sheet">
+      <!-- 同款规格 -->
+      <div class="hyh-sku-tip">同成色低价</div>
+      <div class="hyh-sku-scroll" data-d-skus></div>
+
+      <!-- 价格 -->
+      <div class="hyh-price-block">
+        <div class="hyh-price-main">
+          <span class="hyh-big"><small>¥</small><span data-price>3918</span></span>
+        </div>
+        <div class="hyh-price-sub">
+          <span><span data-d-orig2>到手价 | 发售价4折</span> <span class="hyh-strike" data-d-orig>¥9699</span></span>
+        </div>
+        <div class="hyh-price-right">
+          <div class="hyh-row">
+            <span class="hyh-cross" data-d-trend></span>
+            <span class="hyh-cross" data-d-trend></span>
+          </div>
+          <div class="hyh-row">
+            <span class="hyh-trend">价格行情 <span class="hyh-ico" data-ico="down"></span></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hyh-benefit">
+        <span>已享受：</span>
+        <span class="hyh-tag" data-d-promo>满2998减170</span>
+      </div>
+      <div class="hyh-benefit">
+        <span>可再享：</span>
+        <span class="hyh-gray-chip">中信信用卡立减¥105</span>
+        <span class="hyh-sep">|</span>
+        <span class="hyh-gray-chip">以旧换新补贴</span>
+        <span class="hyh-sep">|</span>
+        <span class="hyh-gray-chip">国家贴息</span>
+      </div>
+
+      <!-- 标题 -->
+      <h2 class="hyh-detail-title" data-d-title>
+        <span class="hyh-q-badge">95新</span><span class="hyh-q-badge">A</span>
+        iPad Pro (2021) 12.9英寸 128G 银色 WIFI+蜂窝网络版 (插卡) 国行
+      </h2>
+
+      <div class="hyh-detail-tags" data-d-tags></div>
+
+      <!-- 官方验 -->
+      <div class="hyh-inspect-bar">
+        <span class="hyh-ico" data-ico="flame"></span>
+        官方验
+        <span class="hyh-note">验成色 · 验功能 · 验真假</span>
+        <span class="hyh-stamp">已验货</span>
+      </div>
+
+      <!-- 规格参数 -->
+      <div class="hyh-spec-grid" data-d-specs></div>
+
+      <!-- 验货报告 -->
+      <section class="hyh-report-block">
+        <h3>验货报告</h3>
+        <div class="hyh-report-grid" data-d-report></div>
+      </section>
+
+      <!-- 商品描述 -->
+      <section class="hyh-ai-block">
+        <div class="hyh-ai-head">
+          <span class="hyh-ai-badge">AI</span>
+          <strong>智能导购点评</strong>
+          <button type="button" class="hyh-ai-btn" data-ai-ask>帮我看看</button>
+        </div>
+        <p class="hyh-ai-reply" data-ai-reply>点击右侧按钮，AI 会结合商品标题与价格给出购买建议和验货关注点。</p>
+      </section>
+
+      <section class="hyh-desc-block">
+        <h3>卖家描述</h3>
+        <p data-d-desc></p>
+        <p class="hyh-desc-meta" data-d-meta></p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="hyh-footer">
+    <p>转转二手交易平台 · 《高级网页设计I》三级项目</p>
+    <p>© 2026 黄煜涵 24002120519 · 教学演示站点，非真实交易</p>
+  </footer>
+
+
+  <!-- 收藏提示 -->
+  <div class="hyh-detail-tip" data-tip>
+    <img class="hyh-mascot" src="assets/img/mascot.svg" alt="">
+    <div class="hyh-txt">
+      心仪的宝贝记得收藏哦
+      <div class="hyh-sub">这页已为你保留 · 预计4天后(12月01日)12:00前送达</div>
+    </div>
+    <button class="hyh-close" data-tip-close aria-label="关闭">×</button>
+  </div>
+
+  <!-- 底部操作栏 -->
+  <div class="hyh-detail-bar">
+    <a class="hyh-act" href="javascript:;" data-toast="客服：正在为你接入人工客服">
+      <span class="hyh-ico" data-ico="headset"></span>客服
+    </a>
+    <a class="hyh-act" href="javascript:;" data-add-cart>
+      <span class="hyh-ico" data-ico="cart"></span>加购物车
+    </a>
+    <button class="hyh-act" data-detail-fav data-star data-id="">
+      <span class="hyh-ico" data-ico="star"></span>收藏
+    </button>
+    <div class="hyh-trade-pill">
+      <b>以旧换新</b>
+      多种旧设备可抵
+    </div>
+    <button class="hyh-buy-btn" data-buy>领券购买</button>
+  </div>
+</div>
+
+<script src="assets/js/products.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

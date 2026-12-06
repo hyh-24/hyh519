@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" fill="none">
+  <defs>
+    <linearGradient id="bagBlue" x1="66" y1="90" x2="178" y2="196" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#b8d3ef"/>
+      <stop offset=".45" stop-color="#88aed6"/>
+      <stop offset="1" stop-color="#5e84ad"/>
+    </linearGradient>
+    <linearGradient id="bagBlueRim" x1="90" y1="96" x2="180" y2="180" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff" stop-opacity=".4"/>
+      <stop offset="1" stop-color="#2f4a68" stop-opacity=".28"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="120" cy="204" rx="60" ry="8" fill="#0c0d14" opacity=".1"/>
+  <g>
+    <path d="M74 104c8-17 26-27 46-27s38 10 46 27" stroke="#7d9ec4" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <path d="M54 106c0-18 22-27 66-27s66 9 66 27c0 40-14 76-66 76s-66-36-66-76z" fill="url(#bagBlue)"/>
+    <path d="M54 106c0-18 22-27 66-27s66 9 66 27c0 40-14 76-66 76s-66-36-66-76z" fill="url(#bagBlueRim)"/>
+    <path d="M62 112c14 6 38 9 58 9s44-3 58-9" stroke="#5c7fa7" stroke-width="1.4" opacity=".7" fill="none"/>
+    <path d="M70 150c10 14 26 24 50 24s40-10 50-24" stroke="#4d6d92" stroke-width="1.2" opacity=".45" fill="none"/>
+    <circle cx="120" cy="120" r="7" fill="#dcae60"/>
+    <path d="M117 120h6" stroke="#94682c" stroke-width="2" stroke-linecap="round"/>
+    <path d="M54 106c8 5 20 8 34 9" stroke="#fff" stroke-opacity=".35" stroke-width="2" fill="none"/>
+  </g>
+</svg>

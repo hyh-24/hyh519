@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<!--
+  姓名：黄煜涵 | 学号：24002120519 |
+  时间：2026-11-27 | 大模型：DeepSeek-V4.1-Flash
+  说明：转转二手交易智能助手（单页应用：首页 / 智能客服 / 规则问答 / 商品识别 / 语音转写）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>转转 · 二手交易智能助手</title>
+  <link rel="stylesheet" href="./css/hyh_zz.css" />
+</head>
+<body>
+  <header class="hyh_zz-header">
+    <a class="hyh_zz-logo" href="#home">
+      <span class="hyh_zz-logo-mark">转</span>
+      <span class="hyh_zz-logo-text">转转<em>二手交易</em></span>
+    </a>
+
+    <nav class="hyh_zz-nav">
+      <a class="hyh_zz-nav-link" href="#home" data-hyh-nav="home">首页</a>
+      <a class="hyh_zz-nav-link" href="#chat" data-hyh-nav="chat">智能客服</a>
+      <a class="hyh_zz-nav-link" href="#kb" data-hyh-nav="kb">规则问答</a>
+      <a class="hyh_zz-nav-link" href="#vision" data-hyh-nav="vision">商品识别</a>
+      <a class="hyh_zz-nav-link" href="#asr" data-hyh-nav="asr">语音转写</a>
+    </nav>
+
+    <div class="hyh_zz-header-right">
+      <span class="hyh_zz-status" id="hyh_zz_status"><i></i>服务在线</span>
+      <a class="hyh_zz-post" href="#chat">发布闲置</a>
+    </div>
+  </header>
+
+  <main class="hyh_zz-main">
+    <!-- ================= 首页 ================= -->
+    <section class="hyh_zz-view" id="hyh_zz_home">
+      <div class="hyh_zz-hero">
+        <div class="hyh_zz-hero-copy">
+          <p class="hyh_zz-kicker">SECOND-HAND MARKETPLACE</p>
+          <h1 class="hyh_zz-hero-title">让闲置<br /><span>转</span>起来</h1>
+          <p class="hyh_zz-hero-sub">转转官方 AI 助手：帮你估价、写描述、验机、答规则，闲置出手更快一步。</p>
+          <div class="hyh_zz-search">
+            <span class="hyh_zz-search-icon">⌕</span>
+            <input class="hyh_zz-search-input" id="hyh_zz_search" placeholder="搜一搜：iPad、相机、球鞋、机械键盘…" />
+            <a class="hyh_zz-search-btn" href="#vision">AI 识图发布</a>
+          </div>
+          <div class="hyh_zz-tags">
+            <span>手机数码</span><span>电脑办公</span><span>潮鞋箱包</span><span>摄影器材</span><span>家用电器</span>
+          </div>
+        </div>
+
+        <div class="hyh_zz-hero-visual">
+          <div class="hyh_zz-phone">
+            <div class="hyh_zz-phone-bar"><i></i><span>转转 · 发布</span></div>
+            <div class="hyh_zz-phone-img">iPad Air 5</div>
+            <div class="hyh_zz-phone-body">
+              <p class="hyh_zz-phone-title">iPad Air 5 95新 深空灰 64G</p>
+              <p class="hyh_zz-phone-price">¥ 2,680 <span>验机报告</span></p>
+              <p class="hyh_zz-phone-desc">AI 生成描述：屏幕无划痕，电池健康 92%，配件齐全，支持当面交易。</p>
+              <div class="hyh_zz-phone-tags"><span>95新</span><span>已验机</span><span>可小刀</span></div>
+            </div>
+          </div>
+          <div class="hyh_zz-float hyh_zz-float--a">AI 估价 ¥2,600 - ¥2,850</div>
+          <div class="hyh_zz-float hyh_zz-float--b">描述已生成 · 3 秒</div>
+        </div>
+      </div>
+
+      <div class="hyh_zz-feature-grid">
+        <a class="hyh_zz-feature" href="#chat">
+          <span class="hyh_zz-feature-num">01</span>
+          <p class="hyh_zz-feature-title">智能客服</p>
+          <p class="hyh_zz-feature-desc">发布、估价、验机、售后，多轮对话一次问清</p>
+          <span class="hyh_zz-feature-arrow">→</span>
+        </a>
+        <a class="hyh_zz-feature" href="#kb">
+          <span class="hyh_zz-feature-num">02</span>
+          <p class="hyh_zz-feature-title">规则问答</p>
+          <p class="hyh_zz-feature-desc">基于平台规则手册检索作答，回答带引用来源</p>
+          <span class="hyh_zz-feature-arrow">→</span>
+        </a>
+        <a class="hyh_zz-feature" href="#vision">
+          <span class="hyh_zz-feature-num">03</span>
+          <p class="hyh_zz-feature-title">商品识别</p>
+          <p class="hyh_zz-feature-desc">上传一张实物图，自动生成标题与成色描述</p>
+          <span class="hyh_zz-feature-arrow">→</span>
+        </a>
+        <a class="hyh_zz-feature" href="#asr">
+          <span class="hyh_zz-feature-num">04</span>
+          <p class="hyh_zz-feature-title">语音转写</p>
+          <p class="hyh_zz-feature-desc">说一句话就能提问，语音实时转成文字</p>
+          <span class="hyh_zz-feature-arrow">→</span>
+        </a>
+      </div>
+
+      <div class="hyh_zz-stats">
+        <div><strong>1.2 亿</strong><span>累计发布闲置</span></div>
+        <div><strong>4.8 分</strong><span>用户满意度</span></div>
+        <div><strong>2 小时</strong><span>平均成交时长</span></div>
+        <div><strong>24 h</strong><span>AI 客服在线</span></div>
+      </div>
+
+      <footer class="hyh_zz-footer">转转 · 二手交易智能助手 · 黄煜涵 24002120519 · 课程作业演示</footer>
+    </section>
+
+    <!-- ================= 智能客服 ================= -->
+    <section class="hyh_zz-view" id="hyh_zz_chat">
+      <div class="hyh_zz-section-head">
+        <div>
+          <p class="hyh_zz-kicker">AI CUSTOMER SERVICE</p>
+          <h2 class="hyh_zz-section-title">智能客服 · 小转</h2>
+        </div>
+        <p class="hyh_zz-section-sub">发布 / 估价 / 验机 / 售后 · 由大模型实时回答</p>
+      </div>
+
+      <div class="hyh_zz-chat-wrap">
+        <aside class="hyh_zz-chat-aside">
+          <div class="hyh_zz-agent">
+            <span class="hyh_zz-agent-avatar">转</span>
+            <div>
+              <p class="hyh_zz-agent-name">客服小转 <i>在线</i></p>
+              <p class="hyh_zz-agent-desc">转转官方智能客服</p>
+            </div>
+          </div>
+          <p class="hyh_zz-aside-title">你可以这样问</p>
+          <div class="hyh_zz-quick" id="hyh_zz_quick">
+            <button type="button">九成新的 iPad 怎么估价？</button>
+            <button type="button">发布商品需要准备哪些信息？</button>
+            <button type="button">转转的验机服务包含什么？</button>
+            <button type="button">买到与描述不符的商品怎么办？</button>
+          </div>
+          <div class="hyh_zz-aside-note">
+            <p>服务说明</p>
+            <span>回答由大模型生成，重要规则请以平台公示为准。</span>
+          </div>
+        </aside>
+
+        <div class="hyh_zz-chat-panel">
+          <div class="hyh_zz-chat-log" id="hyh_zz_chat_log">
+            <div class="hyh_zz-msg hyh_zz-msg--ai">
+              <span class="hyh_zz-msg-avatar">转</span>
+              <div class="hyh_zz-bubble">
+                你好，我是转转智能客服小转。闲置发布、估价、验机、物流和售后问题都可以问我。
+              </div>
+            </div>
+          </div>
+          <form class="hyh_zz-composer" id="hyh_zz_chat_form">
+            <textarea class="hyh_zz-input" id="hyh_zz_chat_input" rows="1" placeholder="描述你的问题，Enter 发送，Shift + Enter 换行"></textarea>
+            <button class="hyh_zz-send" id="hyh_zz_chat_send" type="submit">发送</button>
+          </form>
+          <p class="hyh_zz-chat-tip" id="hyh_zz_chat_tip">当前模型：通义千问 7B · 历史对话保留最近 20 条</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 规则问答 ================= -->
+    <section class="hyh_zz-view" id="hyh_zz_kb">
+      <div class="hyh_zz-section-head">
+        <div>
+          <p class="hyh_zz-kicker">KNOWLEDGE BASE · RAG</p>
+          <h2 class="hyh_zz-section-title">规则问答</h2>
+        </div>
+        <p class="hyh_zz-section-sub">上传平台规则与验机资料，回答带引用来源</p>
+      </div>
+
+      <div class="hyh_zz-kb-wrap">
+        <aside class="hyh_zz-kb-side">
+          <div class="hyh_zz-kb-stats">
+            <div><strong id="hyh_zz_kb_files">0</strong><span>资料</span></div>
+            <div><strong id="hyh_zz_kb_chunks">0</strong><span>分段</span></div>
+            <div><strong id="hyh_zz_kb_chars">0</strong><span>字符</span></div>
+          </div>
+
+          <label class="hyh_zz-upload" id="hyh_zz_kb_drop">
+            <input type="file" id="hyh_zz_kb_file" accept=".doc,.docx,.ppt,.pptx,.pdf,.txt" hidden />
+            <span class="hyh_zz-upload-icon">＋</span>
+            <strong>上传规则资料</strong>
+            <span class="hyh_zz-upload-hint">支持 doc / docx / ppt / pptx / pdf / txt</span>
+            <span class="hyh_zz-upload-name" id="hyh_zz_kb_name">未选择文件</span>
+          </label>
+          <button class="hyh_zz-btn hyh_zz-btn--ghost" id="hyh_zz_kb_upload" type="button">导入知识库</button>
+          <p class="hyh_zz-kb-status" id="hyh_zz_kb_status"></p>
+
+          <p class="hyh_zz-aside-title">转转资料</p>
+          <div class="hyh_zz-kb-files" id="hyh_zz_kb_list"></div>
+        </aside>
+
+        <div class="hyh_zz-chat-panel">
+          <div class="hyh_zz-chat-log" id="hyh_zz_kb_log">
+            <div class="hyh_zz-msg hyh_zz-msg--ai">
+              <span class="hyh_zz-msg-avatar">转</span>
+              <div class="hyh_zz-bubble">我读过转转的交易规则与验机指南，关于手续费、验机、售后的问题都可以问我。</div>
+            </div>
+          </div>
+          <form class="hyh_zz-composer" id="hyh_zz_kb_form">
+            <textarea class="hyh_zz-input" id="hyh_zz_kb_input" rows="1" placeholder="例如：转转验机服务包含哪些项目？"></textarea>
+            <button class="hyh_zz-send" id="hyh_zz_kb_send" type="submit">提问</button>
+          </form>
+          <p class="hyh_zz-chat-tip" id="hyh_zz_kb_tip">检索增强生成 · 取相关度最高的 3 个分段作答</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 商品识别 ================= -->
+    <section class="hyh_zz-view" id="hyh_zz_vision">
+      <div class="hyh_zz-section-head">
+        <div>
+          <p class="hyh_zz-kicker">MULTIMODAL · VISION</p>
+          <h2 class="hyh_zz-section-title">商品识别</h2>
+        </div>
+        <p class="hyh_zz-section-sub">上传实物照片，生成可直接使用的商品描述</p>
+      </div>
+
+      <div class="hyh_zz-vision-wrap">
+        <div class="hyh_zz-card">
+          <label class="hyh_zz-vdrop" id="hyh_zz_v_drop">
+            <input type="file" id="hyh_zz_v_file" accept="image/jpeg,image/png,image/webp,image/gif" hidden />
+            <div class="hyh_zz-vempty" id="hyh_zz_v_empty">
+              <span class="hyh_zz-vicon">▣</span>
+              <strong>点击或拖拽上传商品图</strong>
+              <span>支持 JPG / PNG / WEBP，建议主体清晰、光线充足</span>
+            </div>
+            <img class="hyh_zz-vimg" id="hyh_zz_v_img" alt="商品预览" hidden />
+          </label>
+          <div class="hyh_zz-vinfo" id="hyh_zz_v_info">未选择图片</div>
+
+          <div class="hyh_zz-presets" id="hyh_zz_v_presets">
+            <button type="button" class="is-active" data-hyh-prompt="请用中文描述这张商品图片，包括品类、品牌型号、颜色、材质、成色与可见细节，适合作为二手商品描述。">生成商品描述</button>
+            <button type="button" data-hyh-prompt="请判断图中商品的品类与大致成色（如全新、95新、9成新），并说明判断依据，用中文简洁回答。">判断品类成色</button>
+            <button type="button" data-hyh-prompt="请提取这张商品图片中所有可见的文字信息，没有则回答“未发现文字”。">提取图中文字</button>
+          </div>
+          <textarea class="hyh_zz-input hyh_zz-vprompt" id="hyh_zz_v_prompt" rows="2">请用中文描述这张商品图片，包括品类、品牌型号、颜色、材质、成色与可见细节，适合作为二手商品描述。</textarea>
+          <button class="hyh_zz-btn" id="hyh_zz_v_btn" type="button">开始识别</button>
+          <p class="hyh_zz-kb-status" id="hyh_zz_v_status"></p>
+        </div>
+
+        <div class="hyh_zz-card hyh_zz-result">
+          <div class="hyh_zz-result-head">
+            <span>识别结果</span>
+            <button class="hyh_zz-copy" id="hyh_zz_v_copy" type="button">复制描述</button>
+          </div>
+          <div class="hyh_zz-result-body" id="hyh_zz_v_body">
+            <div class="hyh_zz-placeholder" id="hyh_zz_v_placeholder">
+              <span>◫</span>
+              <p>上传商品图片后，AI 将在这里生成描述</p>
+            </div>
+            <p class="hyh_zz-desc" id="hyh_zz_v_desc" hidden></p>
+            <div class="hyh_zz-chips" id="hyh_zz_v_meta"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 语音转写 ================= -->
+    <section class="hyh_zz-view" id="hyh_zz_asr">
+      <div class="hyh_zz-section-head">
+        <div>
+          <p class="hyh_zz-kicker">SPEECH TO TEXT</p>
+          <h2 class="hyh_zz-section-title">语音转写</h2>
+        </div>
+        <p class="hyh_zz-section-sub">说一句话就能咨询，自动转成文字</p>
+      </div>
+
+      <div class="hyh_zz-asr-wrap">
+        <div class="hyh_zz-card">
+          <label class="hyh_zz-adrop" id="hyh_zz_a_drop">
+            <input type="file" id="hyh_zz_a_file" accept=".mp3,.wav,.m4a,.aac,.ogg,.amr,.flac,.webm,.mp4" hidden />
+            <span class="hyh_zz-aicon">◉</span>
+            <strong>上传语音文件</strong>
+            <span>支持 MP3 / WAV / M4A 等，单文件不超过 20MB</span>
+            <span class="hyh_zz-upload-name" id="hyh_zz_a_name">未选择文件</span>
+          </label>
+          <audio class="hyh_zz-audio" id="hyh_zz_a_audio" controls hidden></audio>
+          <button class="hyh_zz-btn" id="hyh_zz_a_btn" type="button">开始转写</button>
+          <p class="hyh_zz-kb-status" id="hyh_zz_a_status"></p>
+          <div class="hyh_zz-wave" id="hyh_zz_a_wave" hidden>
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+        </div>
+
+        <div class="hyh_zz-card hyh_zz-result">
+          <div class="hyh_zz-result-head">
+            <span>转写结果</span>
+            <button class="hyh_zz-copy" id="hyh_zz_a_copy" type="button">复制文字</button>
+          </div>
+          <div class="hyh_zz-result-body">
+            <div class="hyh_zz-placeholder" id="hyh_zz_a_placeholder">
+              <span>◍</span>
+              <p>上传语音后，转写文字会显示在这里</p>
+            </div>
+            <p class="hyh_zz-desc" id="hyh_zz_a_text" hidden></p>
+            <div class="hyh_zz-chips" id="hyh_zz_a_meta"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="./js/hyh_zz.js"></script>
+</body>
+</html>

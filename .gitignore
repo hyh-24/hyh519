@@ -1,17 +1,11 @@
+# 嵌套子仓库的 .git 目录（避免重复提交）
+webhyh/.git/
+hyh/.git/
+
 # 依赖与构建产物
-node_modules/
+**/node_modules/
 dist/
 build/
-
-# 嵌套子仓库（webhyh / hyh 已有自己的 GitHub 仓库）
-webhyh/
-hyh/
-
-# 历史临时脚本
-.embed_shots.py
-.find_pos.py
-.fix_*.py
-.read_llm_doc.py
 
 # 临时目录与工作文件
 .docx_check/

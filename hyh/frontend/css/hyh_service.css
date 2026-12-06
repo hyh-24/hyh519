@@ -1,0 +1,186 @@
+/*
+  姓名：黄煜涵 | 学号：24002120519 |
+  时间：2026-11-25 | 大模型：DeepSeek-V4.1-Flash
+  说明：service.html 专用样式（在线客服布局，聊天气泡复用 hyh_chat.css）
+*/
+
+/* ---------- 客服头部 ---------- */
+.hyh_service {
+  margin-top: 22px;
+}
+
+.hyh_service-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  border: 1px solid var(--hyh_line);
+  background: rgba(94, 234, 212, 0.05);
+}
+
+.hyh_service-avatar {
+  position: relative;
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 600;
+  color: #06121a;
+  background: linear-gradient(135deg, var(--hyh_accent), var(--hyh_accent2));
+  box-shadow: 0 8px 22px rgba(94, 234, 212, 0.25);
+}
+
+.hyh_service-avatar-dot {
+  position: absolute;
+  right: 1px;
+  bottom: 1px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #34d399;
+  border: 2px solid #0b1120;
+}
+
+.hyh_service-head-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.hyh_service-name {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--hyh_text);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hyh_service-online {
+  font-size: 11px;
+  font-weight: 400;
+  padding: 2px 8px;
+  border-radius: 999px;
+  color: var(--hyh_accent);
+  background: rgba(94, 234, 212, 0.1);
+  border: 1px solid rgba(94, 234, 212, 0.3);
+}
+
+.hyh_service-desc {
+  margin-top: 5px;
+  font-size: 12px;
+  color: var(--hyh_sub);
+}
+
+/* ---------- 主体布局 ---------- */
+.hyh_service-layout {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 264px;
+  gap: 16px;
+  align-items: start;
+}
+
+.hyh_service-main {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.hyh_service-log {
+  height: 46vh;
+  min-height: 330px;
+}
+
+/* ---------- 右侧信息栏 ---------- */
+.hyh_service-aside {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.hyh_service-block {
+  padding: 16px;
+  border-radius: 16px;
+  border: 1px solid var(--hyh_line);
+  background: rgba(148, 163, 184, 0.05);
+}
+
+.hyh_service-block-title {
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  color: var(--hyh_sub);
+  margin-bottom: 12px;
+}
+
+.hyh_service-faqs {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hyh_service-faqs .hyh_chat-hint {
+  font-size: 12px;
+  padding: 9px 12px;
+}
+
+.hyh_service-facts {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.hyh_service-facts li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12px;
+}
+
+.hyh_service-fact-label {
+  color: var(--hyh_sub);
+}
+
+.hyh_service-fact-value {
+  color: var(--hyh_text);
+  font-weight: 500;
+  text-align: right;
+}
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 860px) {
+  .hyh_service-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .hyh_service-aside {
+    order: -1;
+  }
+
+  .hyh_service-faqs {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .hyh_service-faqs .hyh_chat-hint {
+    flex: 1 1 auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .hyh_service-head {
+    padding: 14px;
+  }
+
+  .hyh_service-log {
+    height: 52vh;
+    min-height: 300px;
+  }
+}

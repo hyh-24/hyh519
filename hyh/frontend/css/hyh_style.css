@@ -1,0 +1,319 @@
+/*
+  姓名：黄煜涵 | 学号：24002120519 |
+  时间：2026-11-20 | 大模型：DeepSeek-V4.1-Flash
+*/
+
+:root {
+  --hyh_bg: #060a14;
+  --hyh_card: rgba(17, 24, 43, 0.72);
+  --hyh_line: rgba(148, 163, 184, 0.16);
+  --hyh_text: #e8eefc;
+  --hyh_sub: #93a3c4;
+  --hyh_accent: #5eead4;
+  --hyh_accent2: #818cf8;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* 保证 hidden 属性优先于组件的 display:flex，避免加载态/占位同时显示 */
+[hidden] {
+  display: none !important;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  background: radial-gradient(circle at 20% 10%, #101a33 0%, var(--hyh_bg) 55%, #04060c 100%);
+  color: var(--hyh_text);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- 背景 canvas ---------- */
+.hyh_canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 0;
+}
+
+/* ---------- 页面容器 ---------- */
+.hyh_page {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 32px 24px 40px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- 顶部栏 ---------- */
+.hyh_topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 40px;
+}
+
+.hyh_badge {
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  padding: 6px 14px;
+  border-radius: 999px;
+  color: var(--hyh_accent);
+  background: rgba(94, 234, 212, 0.08);
+  border: 1px solid rgba(94, 234, 212, 0.28);
+}
+
+.hyh_status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--hyh_sub);
+}
+
+.hyh_status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #f59e0b;
+  box-shadow: 0 0 10px rgba(245, 158, 11, 0.8);
+}
+
+.hyh_status--ok .hyh_status-dot {
+  background: var(--hyh_accent);
+  box-shadow: 0 0 10px rgba(94, 234, 212, 0.8);
+}
+
+.hyh_status--error .hyh_status-dot {
+  background: #fb7185;
+  box-shadow: 0 0 10px rgba(251, 113, 133, 0.8);
+}
+
+/* ---------- 主卡片 ---------- */
+.hyh_card {
+  background: var(--hyh_card);
+  border: 1px solid var(--hyh_line);
+  border-radius: 26px;
+  padding: 44px 44px 36px;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow:
+    0 30px 80px rgba(2, 6, 23, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.hyh_kicker {
+  font-size: 12px;
+  letter-spacing: 0.32em;
+  color: var(--hyh_accent2);
+  margin-bottom: 14px;
+}
+
+.hyh_title {
+  font-size: 34px;
+  line-height: 1.25;
+  letter-spacing: 0.02em;
+  background: linear-gradient(120deg, #ffffff 10%, var(--hyh_accent) 60%, var(--hyh_accent2) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hyh_subtitle {
+  margin-top: 10px;
+  font-size: 14px;
+  color: var(--hyh_sub);
+}
+
+/* ---------- 信息列表 ---------- */
+.hyh_meta {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 32px 0 6px;
+}
+
+.hyh_meta-item {
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgba(148, 163, 184, 0.06);
+  border: 1px solid var(--hyh_line);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.hyh_meta-label {
+  font-size: 12px;
+  color: var(--hyh_sub);
+  letter-spacing: 0.08em;
+}
+
+.hyh_meta-value {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+/* ---------- 导航 ---------- */
+.hyh_nav {
+  margin-top: 32px;
+}
+
+.hyh_nav-title {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--hyh_sub);
+  letter-spacing: 0.16em;
+  margin-bottom: 14px;
+}
+
+.hyh_nav-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.hyh_nav-link {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  text-decoration: none;
+  color: var(--hyh_text);
+  background: rgba(99, 102, 241, 0.08);
+  border: 1px solid rgba(129, 140, 248, 0.22);
+  transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+}
+
+.hyh_nav-link:hover {
+  transform: translateX(6px);
+  border-color: rgba(94, 234, 212, 0.55);
+  background: rgba(94, 234, 212, 0.1);
+}
+
+.hyh_nav-index {
+  font-size: 12px;
+  color: var(--hyh_accent2);
+  letter-spacing: 0.1em;
+}
+
+.hyh_nav-name {
+  flex: 1;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.hyh_nav-arrow {
+  font-size: 16px;
+  color: var(--hyh_accent);
+  transition: transform 0.25s ease;
+}
+
+.hyh_nav-link:hover .hyh_nav-arrow {
+  transform: translateX(4px);
+}
+
+.hyh_nav-tip {
+  margin-top: 14px;
+  font-size: 12px;
+  color: rgba(147, 163, 196, 0.7);
+}
+
+/* ---------- 页脚 ---------- */
+.hyh_footer {
+  margin-top: auto;
+  padding-top: 34px;
+  text-align: center;
+  font-size: 12px;
+  color: rgba(147, 163, 196, 0.6);
+  letter-spacing: 0.06em;
+}
+
+/* ---------- 内页通用：返回链接 ---------- */
+.hyh_back {
+  font-size: 13px;
+  color: var(--hyh_sub);
+  text-decoration: none;
+  padding: 6px 2px;
+  transition: color 0.25s ease;
+}
+
+.hyh_back:hover {
+  color: var(--hyh_accent);
+}
+
+/* ---------- 内页通用：接口信息条 ---------- */
+.hyh_api {
+  margin-top: 26px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px dashed rgba(129, 140, 248, 0.35);
+  background: rgba(129, 140, 248, 0.08);
+}
+
+.hyh_api-label {
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: var(--hyh_sub);
+}
+
+.hyh_api-link {
+  font-family: "Consolas", "Courier New", monospace;
+  font-size: 13px;
+  color: var(--hyh_accent);
+  text-decoration: none;
+  border-bottom: 1px dashed rgba(94, 234, 212, 0.5);
+  word-break: break-all;
+}
+
+.hyh_api-link:hover {
+  color: #a7f3d0;
+}
+
+.hyh_api-count {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--hyh_sub);
+}
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 640px) {
+  .hyh_page {
+    padding: 24px 16px 28px;
+  }
+
+  .hyh_card {
+    padding: 30px 22px 26px;
+    border-radius: 20px;
+  }
+
+  .hyh_title {
+    font-size: 26px;
+  }
+
+  .hyh_meta {
+    grid-template-columns: 1fr;
+  }
+}

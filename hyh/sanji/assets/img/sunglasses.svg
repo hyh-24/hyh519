@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" fill="none">
+  <defs>
+    <linearGradient id="lens1" x1="52" y1="90" x2="116" y2="150" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#4a3f38"/>
+      <stop offset=".6" stop-color="#2a2320"/>
+      <stop offset="1" stop-color="#141010"/>
+    </linearGradient>
+    <linearGradient id="lens2" x1="130" y1="90" x2="194" y2="150" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#4a3f38"/>
+      <stop offset=".6" stop-color="#2a2320"/>
+      <stop offset="1" stop-color="#141010"/>
+    </linearGradient>
+    <linearGradient id="temple" x1="40" y1="110" x2="200" y2="112" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#221c19"/>
+      <stop offset=".5" stop-color="#3a312c"/>
+      <stop offset="1" stop-color="#1a1512"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="120" cy="188" rx="76" ry="7" fill="#0c0d14" opacity=".09"/>
+  <g transform="rotate(-4 120 120)">
+    <path d="M30 100h18" stroke="url(#temple)" stroke-width="8" stroke-linecap="round"/>
+    <path d="M192 100h18" stroke="url(#temple)" stroke-width="8" stroke-linecap="round"/>
+    <rect x="44" y="88" width="76" height="56" rx="16" fill="url(#lens1)" stroke="#0f0c0b" stroke-width="3"/>
+    <rect x="120" y="88" width="76" height="56" rx="16" fill="url(#lens2)" stroke="#0f0c0b" stroke-width="3"/>
+    <path d="M112 102h16" stroke="#0f0c0b" stroke-width="4"/>
+    <path d="M52 98c10-4 22-4 32 0" stroke="#fff" stroke-opacity=".3" stroke-width="3" stroke-linecap="round"/>
+    <path d="M128 98c10-4 22-4 32 0" stroke="#fff" stroke-opacity=".3" stroke-width="3" stroke-linecap="round"/>
+    <path d="M80 212h80" stroke="#d8d8de" stroke-width="1" opacity="0"/>
+  </g>
+</svg>
