@@ -1,0 +1,157 @@
+/* 订单页 */
+
+.orders-wrap {
+  padding-top: 22px;
+}
+
+.page-title {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.page-sub {
+  margin: 4px 0 18px;
+  color: var(--text-3);
+  font-size: 13px;
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+  padding: 14px 16px;
+  border-radius: var(--radius);
+  background: #fff;
+  box-shadow: var(--shadow-1);
+}
+
+.tab {
+  height: 34px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--text-2);
+  font-size: 13px;
+  transition: background .18s, color .18s, box-shadow .18s;
+}
+
+.tab:hover {
+  color: var(--primary);
+}
+
+.tab.is-active {
+  background: var(--primary);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(255, 90, 31, .25);
+}
+
+.order-list {
+  display: grid;
+  gap: 14px;
+}
+
+.order-card {
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: #fff;
+  box-shadow: var(--shadow-1);
+  transition: box-shadow .2s;
+}
+
+.order-card:hover {
+  box-shadow: var(--shadow-2);
+}
+
+.order-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--line);
+  color: var(--text-3);
+  font-size: 12.5px;
+}
+
+.order-body {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 18px;
+}
+
+.order-cover {
+  flex: none;
+  width: 86px;
+  height: 86px;
+  border-radius: var(--radius-sm);
+  background: #f2f3f5;
+  object-fit: cover;
+}
+
+.order-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.order-title {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.order-title:hover {
+  color: var(--primary);
+}
+
+.order-sides {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 8px;
+  color: var(--text-3);
+  font-size: 12.5px;
+}
+
+.order-amount {
+  flex: none;
+  text-align: right;
+}
+
+.order-amount .price {
+  color: var(--primary);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.order-amount .price i {
+  font-size: 13px;
+  font-style: normal;
+}
+
+.order-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 18px;
+  border-top: 1px dashed var(--line);
+  color: var(--text-3);
+  font-size: 12px;
+}
+
+@media (max-width: 720px) {
+  .order-body {
+    flex-wrap: wrap;
+  }
+
+  .order-amount {
+    width: 100%;
+    text-align: left;
+  }
+}

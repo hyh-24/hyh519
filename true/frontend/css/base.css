@@ -1,0 +1,437 @@
+/* 全局设计变量与基础样式：原生 CSS，无任何第三方依赖 */
+
+:root {
+  --primary: #ff5a1f;
+  --primary-dark: #e64a12;
+  --primary-soft: #fff2ec;
+  --text-1: #1f2329;
+  --text-2: #646a73;
+  --text-3: #8f959e;
+  --line: #ebedf0;
+  --bg: #f5f6f8;
+  --white: #fff;
+  --success: #00b578;
+  --info: #1677ff;
+  --danger: #f53f3f;
+  --warning: #ff8f1f;
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 18px;
+  --shadow-1: 0 2px 10px rgba(31, 35, 41, .05);
+  --shadow-2: 0 12px 32px rgba(31, 35, 41, .1);
+  --container: 1180px;
+  --header-h: 64px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-1);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ---------- 顶部导航 ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(255, 255, 255, .94);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  height: var(--header-h);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex: none;
+}
+
+.logo-mark {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #ff8a4c, var(--primary));
+  color: #fff;
+  font-size: 17px;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(255, 90, 31, .35);
+}
+
+.logo-text {
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: .5px;
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  max-width: 520px;
+  padding: 0 6px 0 16px;
+  background: var(--bg);
+  border: 1px solid transparent;
+  border-radius: 999px;
+  transition: background .2s, border-color .2s, box-shadow .2s;
+}
+
+.search:focus-within {
+  background: #fff;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(255, 90, 31, .12);
+}
+
+.search input {
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+  border: 0;
+  background: transparent;
+  outline: none;
+}
+
+.search input::placeholder {
+  color: var(--text-3);
+}
+
+.search-btn {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #fff;
+  transition: background .2s;
+}
+
+.search-btn:hover {
+  background: var(--primary-dark);
+}
+
+.header-nav {
+  display: flex;
+  gap: 4px;
+  margin-left: auto;
+}
+
+.header-nav a {
+  padding: 7px 14px;
+  border-radius: 999px;
+  color: var(--text-2);
+  font-weight: 500;
+  transition: background .18s, color .18s;
+}
+
+.header-nav a:hover {
+  background: var(--bg);
+  color: var(--text-1);
+}
+
+.header-nav a.is-active {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+/* ---------- 按钮 ---------- */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 44px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #ff7a3d, var(--primary));
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  box-shadow: 0 6px 18px rgba(255, 90, 31, .28);
+  transition: transform .15s, box-shadow .15s;
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(255, 90, 31, .34);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 20px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--text-1);
+  font-weight: 500;
+  transition: border-color .18s, color .18s, background .18s;
+}
+
+.btn-ghost:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.btn-ghost:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+  border-color: var(--line);
+  color: var(--text-3);
+  background: #fff;
+}
+
+/* ---------- 标签与状态 ---------- */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text-2);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.tag-primary {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.tag-success {
+  background: rgba(0, 181, 120, .1);
+  color: var(--success);
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.status-warning {
+  background: rgba(255, 143, 31, .12);
+  color: #d97706;
+}
+
+.status-info {
+  background: rgba(22, 119, 255, .1);
+  color: var(--info);
+}
+
+.status-primary {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.status-success {
+  background: rgba(0, 181, 120, .1);
+  color: var(--success);
+}
+
+.status-muted {
+  background: var(--bg);
+  color: var(--text-3);
+}
+
+.status-danger {
+  background: rgba(245, 63, 63, .1);
+  color: var(--danger);
+}
+
+/* ---------- 骨架屏 ---------- */
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background: #eef0f2;
+  border-radius: var(--radius);
+}
+
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .7), transparent);
+  animation: skeleton-shine 1.2s infinite;
+}
+
+@keyframes skeleton-shine {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+/* ---------- 空状态 / 错误 ---------- */
+.state-block {
+  padding: 72px 20px;
+  text-align: center;
+  color: var(--text-3);
+}
+
+.state-block .state-icon {
+  margin-bottom: 12px;
+  font-size: 44px;
+  line-height: 1;
+}
+
+.state-block h3 {
+  color: var(--text-1);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.state-block p {
+  margin-top: 6px;
+}
+
+/* ---------- 轻提示 ---------- */
+.toast-host {
+  position: fixed;
+  left: 50%;
+  bottom: 48px;
+  z-index: 99;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.toast {
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: rgba(31, 35, 41, .9);
+  color: #fff;
+  font-size: 13px;
+  box-shadow: var(--shadow-2);
+  animation: toast-in .22s ease-out;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- 页脚 ---------- */
+.site-footer {
+  margin-top: 56px;
+  padding: 28px 0;
+  border-top: 1px solid var(--line);
+  color: var(--text-3);
+  font-size: 13px;
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: space-between;
+}
+
+@media (max-width: 720px) {
+  .header-inner {
+    gap: 12px;
+  }
+
+  .logo-text {
+    display: none;
+  }
+
+  .header-nav a {
+    padding: 6px 10px;
+    font-size: 13px;
+  }
+
+  .container {
+    padding: 0 14px;
+  }
+}

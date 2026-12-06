@@ -1,0 +1,38 @@
+# 依赖与构建产物
+node_modules/
+dist/
+build/
+
+# 嵌套子仓库（webhyh / hyh 已有自己的 GitHub 仓库）
+webhyh/
+hyh/
+
+# 历史临时脚本
+.embed_shots.py
+.find_pos.py
+.fix_*.py
+.read_llm_doc.py
+
+# 临时目录与工作文件
+.docx_check/
+.docx_report/
+.docx_temp/
+.trae-html-share-packages/
+.trae/
+.vscode/
+.screenshots/
+.tmpedge/
+.trae-cn/
+~$*
+*.pyc
+__pycache__/
+
+# 系统垃圾
+Thumbs.db
+.DS_Store
+Desktop.ini
+
+# 本地私有
+.env
+.env.local
+*.log
