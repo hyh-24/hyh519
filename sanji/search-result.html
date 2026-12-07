@@ -1,0 +1,77 @@
+﻿<!DOCTYPE html>
+<!--
+  搜索结果页：品牌卡、热销榜、机型横滑、排序筛选、结果列表
+  作者：黄煜涵（hyh）  学号：24002120519  时间：2026-11
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>搜索结果 - 转转</title>
+<link rel="stylesheet" href="assets/css/iconfont.css">
+<link rel="stylesheet" href="assets/css/huangyuhan.css">
+</head>
+<body>
+<div class="hyh-app hyh-app--gray" data-result-page>
+
+  <header class="hyh-topbar">
+    <div data-statusbar="18:10"></div>
+    <div class="hyh-result-head">
+      <a class="hyh-back-btn" href="javascript:;" data-back aria-label="返回"><span class="hyh-ico" data-ico="back"></span></a>
+      <div class="hyh-result-pill">
+        <input type="search" data-result-input placeholder="搜索宝贝" aria-label="搜索">
+        <button class="hyh-result-clear" data-result-clear aria-label="清空"><span class="hyh-ico" data-ico="close"></span></button>
+      </div>
+      <button class="hyh-result-more" data-toast="更多搜索设置" aria-label="更多">···</button>
+    </div>
+  </header>
+
+  <main class="hyh-result-main">
+    <div class="hyh-brand-card" data-brand-card></div>
+
+    <div class="hyh-rank-tabs">
+      <a class="hyh-on" href="javascript:;" data-toast="热销榜">热销榜</a>
+      <a href="javascript:;" data-toast="机型亮点">机型亮点</a>
+      <a class="hyh-rank-more" href="javascript:;" data-toast="更多榜单">更多榜单 <span class="hyh-ico" data-ico="right"></span></a>
+    </div>
+
+    <div class="hyh-model-scroll" data-model-scroll></div>
+
+    <div class="hyh-sort-bar">
+      <button class="hyh-sort hyh-on" data-sort="default">综合 <span class="hyh-arr" data-sort-arrow>↓</span></button>
+      <button class="hyh-sort" data-sort="price">价格 <span class="hyh-arr" data-sort-arrow></span></button>
+      <button class="hyh-sort" data-sort="model" data-toast="按型号排序">型号</button>
+      <button class="hyh-sort hyh-sort-filter" data-toast="筛选条件">
+        筛选 <span class="hyh-ico hyh-ico--sm" data-ico="filter"></span>
+      </button>
+    </div>
+
+    <div class="hyh-filter-row">
+      <button class="hyh-filter-chip hyh-on" data-filter="快优惠选">快优惠选</button>
+      <button class="hyh-filter-chip" data-filter="成色">成色</button>
+      <button class="hyh-filter-chip" data-filter="容量">容量</button>
+      <button class="hyh-filter-chip" data-filter="电池健康度">电池健康度</button>
+      <button class="hyh-filter-chip" data-filter="价格区间">价格区间</button>
+    </div>
+
+    <div class="hyh-result-count" data-result-count></div>
+    <div class="hyh-result-list" data-result-list></div>
+  </main>
+
+  <footer class="hyh-footer">
+    <p>转转二手交易平台 · 《高级网页设计I》三级项目</p>
+    <p>© 2026 黄煜涵 24002120519 · 教学演示站点，非真实交易</p>
+  </footer>
+
+
+  <a class="hyh-back-top hyh-back-top--low" href="javascript:;" data-back-top aria-label="回到顶部">
+    <span class="hyh-ico" data-ico="up"></span>
+  </a>
+</div>
+
+<script src="assets/js/products.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
