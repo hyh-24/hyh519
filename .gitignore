@@ -30,3 +30,4 @@ Desktop.ini
 .env
 .env.local
 *.log
+start-with-ai.bat

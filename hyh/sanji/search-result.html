@@ -16,7 +16,6 @@
 <div class="hyh-app hyh-app--gray" data-result-page>
 
   <header class="hyh-topbar">
-    <div data-statusbar="18:10"></div>
     <div class="hyh-result-head">
       <a class="hyh-back-btn" href="javascript:;" data-back aria-label="返回"><span class="hyh-ico" data-ico="back"></span></a>
       <div class="hyh-result-pill">
@@ -57,7 +56,27 @@
 
     <div class="hyh-result-count" data-result-count></div>
     <div class="hyh-result-list" data-result-list></div>
+    <div class="hyh-load-more" data-load-more hidden>
+      <p class="hyh-load-more-brand" data-load-brand>ZHUAN</p>
+      <p class="hyh-load-more-end" data-load-more-end hidden>— 已经到底啦 —</p>
+    </div>
   </main>
+
+  <!-- 底部筛选弹层（参考图：成色/容量/电池/价格区间点击后弹出） -->
+  <div class="hyh-filter-mask" data-filter-mask hidden></div>
+  <aside class="hyh-filter-sheet" data-filter-sheet hidden aria-hidden="true">
+    <div class="hyh-filter-sheet-head">
+      <strong data-filter-title>成色</strong>
+      <button type="button" class="hyh-filter-close" data-filter-close aria-label="关闭">
+        <span class="hyh-ico" data-ico="close"></span>
+      </button>
+    </div>
+    <div class="hyh-filter-sheet-body" data-filter-body></div>
+    <div class="hyh-filter-sheet-foot">
+      <button type="button" class="hyh-filter-reset" data-filter-reset>重置</button>
+      <button type="button" class="hyh-filter-ok" data-filter-ok>确定</button>
+    </div>
+  </aside>
 
   <footer class="hyh-footer">
     <p>转转二手交易平台 · 《高级网页设计I》三级项目</p>

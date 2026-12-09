@@ -372,8 +372,8 @@ async function handleApi(req, res, pathname, query) {
       return '建议：' + tips.join('；') + '。同价位可对比 3 条以上验货记录再决定。';
     };
     const key = process.env.AI_API_KEY || process.env.DEEPSEEK_API_KEY || '';
-    const base = (process.env.AI_BASE_URL || 'https://api.deepseek.com/v1').replace(/\/$/, '');
-    const model = process.env.AI_MODEL || 'deepseek-chat';
+    const base = (process.env.AI_BASE_URL || 'https://api.siliconflow.cn/v1').replace(/\/$/, '');
+    const model = process.env.AI_MODEL || 'Qwen/Qwen2.5-7B-Instruct';
     if (!key) {
       return ok(res, { reply: fallback(), model: 'local-fallback' }, '未配置 AI Key，返回本地建议');
     }
