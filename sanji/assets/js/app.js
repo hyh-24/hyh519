@@ -699,32 +699,127 @@
     let page = document.querySelector('[data-result-page]');
     if (!page) return;
     let params = new URLSearchParams(location.search);
-    let q = (params.get('hyh-q') || 'ipad pro').trim();
+    let q = (params.get('q') || params.get('hyh-q') || '').trim();
     let input = page.querySelector('[data-result-input]');
     if (input) input.value = q;
+
+    // 没有搜索词时直接回搜索页
+    if (!q) {
+      location.replace('search.html');
+      return;
+    }
     let results = [];
     let sortKey = 'default';
     let priceAsc = true;
+    let pageSize = 3;
+    let visibleCount = 0;
+
+    // 筛选状态：按"成色/容量/电池/价格"四项
+    let filterState = { condition: '', capacity: '', battery: '', price: '' };
+
+    /** 应用筛选条件 */
+    function hyhApplyFilter() {
+      visibleCount = pageSize;
+      renderList();
+    }
+
+    /** 根据筛选条件过滤商品列表 */
+    function hyhFilterProducts(list) {
+      return list.filter(function (p) {
+        // 成色：匹配 condition 字段（如"99新"→"99新"）
+        if (filterState.condition && p.condition !== filterState.condition) return false;
+        // 容量：匹配 capacity 字段（如"256G"）
+        if (filterState.capacity) {
+          const cap = p.capacity || '';
+          const target = filterState.capacity;
+          if (target === '1T' && !cap.includes('1T') && !cap.includes('1TB')) return false;
+          if (target === '2T' && !cap.includes('2T') && !cap.includes('2TB')) return false;
+          if (target !== '1T' && target !== '2T' && !cap.includes(target)) return false;
+        }
+        // 电池健康度：匹配 battery 字段
+        if (filterState.battery) {
+          const bat = p.battery || '';
+          const target = filterState.battery;
+          if (target === '95%+' && !bat.includes('95')) return false;
+          if (target !== '95%+' && !bat.includes(target)) return false;
+        }
+        // 价格区间
+        if (filterState.price) {
+          const price = p.price || 0;
+          const r = filterState.price;
+          if (r === '1000 元以下' && price >= 1000) return false;
+          if (r === '1000-3000 元' && (price < 1000 || price > 3000)) return false;
+          if (r === '3000-5000 元' && (price < 3000 || price > 5000)) return false;
+          if (r === '5000 元以上' && price <= 5000) return false;
+        }
+        return true;
+      });
+    }
+
+    // 首次加载：先显示 ZHUAN 动画 1 秒，再渲染第一页
+    const initWrap = page.querySelector('[data-load-more]');
+    const initBrand = page.querySelector('[data-load-brand]');
+    const initEnd = page.querySelector('[data-load-more-end]');
+    if (initWrap) initWrap.hidden = false;
+    if (initBrand) initBrand.style.display = 'block';
+    if (initEnd) initEnd.hidden = true;
 
     function renderList() {
-      let list = results.slice();
+      let list = hyhFilterProducts(results);   // 应用筛选
+      const totalCount = list.length;            // 筛选后的总数
       if (sortKey === 'hyh-price') list.sort(function (a, b) { return priceAsc ? a.price - b.price : b.price - a.price; });
+      list = list.slice(0, visibleCount);
       let wrap = page.querySelector('[data-result-list]');
       let count = page.querySelector('[data-result-count]');
-      if (count) count.textContent = '共 ' + list.length + ' 件宝贝';
-      if (!list.length) {
+      if (count) count.textContent = '共 ' + totalCount + ' 件宝贝';
+      if (!totalCount) {
         wrap.innerHTML =
           '<div class="hyh-empty-wrap">' +
           '<img src="assets/img/empty-box.svg" alt="暂无结果">' +
           '<p>没有找到「' + q + '」相关宝贝</p>' +
-          '<p class="hyh-empty-sub">换个关键词试试，例如 iPad、iPhone、包袋、相机</p>' +
+          '<p class="hyh-empty-sub">试试调整筛选条件，或换个关键词</p>' +
           '</div>';
+        page.querySelector('[data-load-more]').hidden = true;
         return;
       }
       wrap.innerHTML = list.map(resultRowHtml).join('');
       mountIcons(wrap);
       syncStars(wrap);
+
+      // 分页状态
+      const loadWrap = page.querySelector('[data-load-more]');
+      const brand = page.querySelector('[data-load-brand]');
+      const loadEnd = page.querySelector('[data-load-more-end]');
+      loadWrap.hidden = false;
+      if (visibleCount >= totalCount) {
+        brand.style.display = 'none';
+        loadEnd.hidden = false;
+      } else {
+        brand.style.display = 'block';
+        loadEnd.hidden = true;
+      }
     }
+
+    // 滚动到底部自动加载更多
+    let loading = false;
+    function hyhTryLoadMore() {
+      if (loading) return;
+      const filtered = hyhFilterProducts(results);
+      if (visibleCount >= filtered.length) return;
+      const scrollBottom = window.innerHeight + window.scrollY;
+      const docHeight = document.documentElement.scrollHeight;
+      if (docHeight - scrollBottom < 200) {
+        loading = true;
+        const brand = page.querySelector('[data-load-brand]');
+        if (brand) brand.style.opacity = '1';
+        setTimeout(function () {
+          visibleCount += pageSize;
+          renderList();
+          loading = false;
+        }, 600);
+      }
+    }
+    window.addEventListener('scroll', hyhTryLoadMore, { passive: true });
 
     function renderBrand() {
       let brandWrap = page.querySelector('[data-brand-card]');
@@ -765,20 +860,21 @@
     }
 
     // 在线状态调用 GET /api/search，离线时使用本地数据检索
-    if (window.ZZApi && ZZApi.online) {
-      ZZApi.search(q)
-        .then(function (data) {
-          results = data.list || [];
-          paint();
-        })
-        .catch(function () {
-          results = window.ZZ ? ZZ.searchProducts(q) : [];
-          paint();
-        });
-    } else {
-      results = window.ZZ ? ZZ.searchProducts(q) : [];
-      paint();
-    }
+    // 先显示 ZHUAN 加载动画 1 秒，再渲染第一页
+    setTimeout(function () {
+      function hyhInitDone() {
+        visibleCount = Math.min(pageSize, results.length);
+        paint();
+      }
+      if (window.ZZApi && ZZApi.online) {
+        ZZApi.search(q)
+          .then(function (data) { results = data.list || []; hyhInitDone(); })
+          .catch(function () { results = window.ZZ ? ZZ.searchProducts(q) : []; hyhInitDone(); });
+      } else {
+        results = window.ZZ ? ZZ.searchProducts(q) : [];
+        hyhInitDone();
+      }
+    }, 800);
 
     page.querySelectorAll('[data-sort]').forEach(function (btn) {
       btn.addEventListener('click', function () {
@@ -800,11 +896,125 @@
       });
     });
 
+    /* ========== 底部筛选弹层（参考图：成色/容量/电池/价格区间） ========== */
+    const hyhFilterOptions = {
+      '成色': {
+        cols: 3,
+        items: [
+          { title: '99新', desc: '几乎没有使用痕迹' },
+          { title: '95新', desc: '轻微使用痕迹' },
+          { title: '9成新', desc: '中度使用痕迹' },
+          { title: '8成新', desc: '明显使用痕迹' }
+        ]
+      },
+      '容量': {
+        cols: 3,
+        items: [
+          { title: '2T', desc: '极致数据存储' },
+          { title: '1T', desc: '大量数据留存' },
+          { title: '512G', desc: '专业内容处理' },
+          { title: '256G', desc: '多元娱乐创作' },
+          { title: '128G', desc: '常规应用存储' },
+          { title: '64G', desc: '日常轻量需求' }
+        ]
+      },
+      '电池健康度': {
+        cols: 2,
+        items: [
+          { title: '95%+', desc: '电池健康优秀' },
+          { title: '90%-95%', desc: '电池健康良好' },
+          { title: '85%-90%', desc: '电池健康一般' },
+          { title: '80%-85%', desc: '电池健康偏差' }
+        ]
+      },
+      '价格区间': {
+        cols: 2,
+        items: [
+          { title: '1000 元以下', desc: '入门预算' },
+          { title: '1000-3000 元', desc: '主流价位' },
+          { title: '3000-5000 元', desc: '中高端' },
+          { title: '5000 元以上', desc: '旗舰机型' }
+        ]
+      }
+    };
+
+    const hyhMask = page.querySelector('[data-filter-mask]');
+    const hyhSheet = page.querySelector('[data-filter-sheet]');
+    const hyhTitle = page.querySelector('[data-filter-title]');
+    const hyhBody = page.querySelector('[data-filter-body]');
+
+    function hyhOpenSheet(name) {
+      const config = hyhFilterOptions[name];
+      if (!config) { toast('筛选：' + name + '（演示）'); return; }
+      hyhTitle.textContent = name;
+      hyhBody.innerHTML = '';
+      const grid = document.createElement('div');
+      grid.className = 'hyh-filter-grid hyh-filter-grid--' + config.cols;
+      config.items.forEach(function (item) {
+        const opt = document.createElement('div');
+        opt.className = 'hyh-filter-opt';
+        opt.innerHTML = '<div class="hyh-filter-opt-title">' + item.title + '</div>' +
+                        '<div class="hyh-filter-opt-desc">' + item.desc + '</div>';
+        opt.addEventListener('click', function () {
+          grid.querySelectorAll('.hyh-filter-opt--active').forEach(function (o) {
+            o.classList.remove('hyh-filter-opt--active');
+          });
+          opt.classList.add('hyh-filter-opt--active');
+        });
+        grid.appendChild(opt);
+      });
+      hyhBody.appendChild(grid);
+      hyhMask.hidden = false;
+      hyhSheet.hidden = false;
+    }
+
+    function hyhCloseSheet() {
+      hyhMask.hidden = true;
+      hyhSheet.hidden = true;
+    }
+
     page.querySelectorAll('[data-filter]').forEach(function (chip) {
       chip.addEventListener('click', function () {
-        chip.classList.toggle('hyh-on');
-        toast('筛选：' + chip.getAttribute('data-filter') + '（演示）');
+        const name = chip.getAttribute('data-filter');
+        if (name === '快优惠选') {
+          chip.classList.toggle('hyh-on');
+          return;
+        }
+        hyhOpenSheet(name);
       });
+    });
+
+    if (hyhMask) hyhMask.addEventListener('click', hyhCloseSheet);
+    const hyhClose = page.querySelector('[data-filter-close]');
+    if (hyhClose) hyhClose.addEventListener('click', hyhCloseSheet);
+    const hyhReset = page.querySelector('[data-filter-reset]');
+    if (hyhReset) hyhReset.addEventListener('click', function () {
+      hyhBody.querySelectorAll('.hyh-filter-opt--active').forEach(function (o) {
+        o.classList.remove('hyh-filter-opt--active');
+      });
+    });
+    const hyhOk = page.querySelector('[data-filter-ok]');
+    if (hyhOk) hyhOk.addEventListener('click', function () {
+      const activeOpt = hyhBody.querySelector('.hyh-filter-opt--active .hyh-filter-opt-title');
+      const name = hyhTitle.textContent;
+      hyhCloseSheet();
+      if (!activeOpt) {
+        // 没选就清空该筛选
+        if (name === '成色') filterState.condition = '';
+        if (name === '容量') filterState.capacity = '';
+        if (name === '电池健康度') filterState.battery = '';
+        if (name === '价格区间') filterState.price = '';
+        toast('已清除「' + name + '」筛选');
+        hyhApplyFilter();
+        return;
+      }
+      const value = activeOpt.textContent;
+      if (name === '成色') filterState.condition = value;
+      if (name === '容量') filterState.capacity = value;
+      if (name === '电池健康度') filterState.battery = value;
+      if (name === '价格区间') filterState.price = value;
+      toast('已筛选：' + name + ' · ' + value);
+      hyhApplyFilter();
     });
 
     let clear = page.querySelector('[data-result-clear]');
