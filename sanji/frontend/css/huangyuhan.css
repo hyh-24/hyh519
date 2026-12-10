@@ -873,9 +873,13 @@ ul {
 }
 
 .hyh-icon-row .hyh-cell .hyh-ico {
-  width: 26px;
-  height: 26px;
+  width: 44px;
+  height: 44px;
+  padding: 9px;
+  border-radius: 10px;
   color: #2b2b2f;
+  background: linear-gradient(180deg, #ffe0e6 0%, #ffb8c8 100%);
+  box-sizing: border-box;
 }
 
 .hyh-mcard-head {

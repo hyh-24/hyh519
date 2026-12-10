@@ -14,6 +14,7 @@ const crypto = require('node:crypto');
 const { DatabaseSync } = require('node:sqlite');
 
 const ROOT = path.join(__dirname, '..');
+const FRONTEND_DIR = path.join(ROOT, 'frontend');
 const DATA_DIR = path.join(__dirname, 'data');
 const DB_FILE = path.join(DATA_DIR, 'zz.db');
 const PORT = process.env.PORT || 3000;
@@ -575,6 +576,38 @@ async function handleApi(req, res, pathname, query) {
     return ok(res, { deleted: Number(favDel[1]) }, '删除成功');
   }
 
+  /* 后台：修改收藏（管理员修改收藏的商品或用户） */
+  const favEdit = pathname.match(/^\/api\/admin\/favorites\/(\d+)$/);
+  if (favEdit && method === 'PUT') {
+    if (!requireAdmin(req, res)) return;
+    const b = await readBody(req);
+    const id = Number(favEdit[1]);
+    const row = db.prepare('SELECT * FROM hyh_favorite WHERE id = ?').get(id);
+    if (!row) return fail(res, 404, 404, '记录不存在');
+    const productId = String(b.product_id || row.product_id).trim();
+    const userPhone = String(b.user_phone || row.user_phone).trim();
+    if (!db.prepare('SELECT 1 FROM hyh_user WHERE phone = ?').get(userPhone)) {
+      return fail(res, 404, 404, '用户不存在：' + userPhone);
+    }
+    if (!db.prepare('SELECT 1 FROM hyh_product WHERE id = ?').get(productId)) {
+      return fail(res, 404, 404, '商品不存在：' + productId);
+    }
+    db.prepare('UPDATE hyh_favorite SET user_phone = ?, product_id = ? WHERE id = ?')
+      .run(userPhone, productId, id);
+    return ok(res, { id: id, user_phone: userPhone, product_id: productId }, '修改收藏成功');
+  }
+
+  /* 后台：用户详情（按手机号查完整信息） */
+  const userDetail = pathname.match(/^\/api\/admin\/users\/([^/]+)$/);
+  if (userDetail && method === 'GET') {
+    if (!requireAdmin(req, res)) return;
+    const phone = decodeURIComponent(userDetail[1]);
+    const user = db.prepare('SELECT * FROM hyh_user WHERE phone = ?').get(phone);
+    if (!user) return fail(res, 404, 404, '用户不存在：' + phone);
+    const favCount = db.prepare('SELECT COUNT(*) AS n FROM hyh_favorite WHERE user_phone = ?').get(phone).n;
+    return ok(res, Object.assign({}, user, { fav_count: favCount }));
+  }
+
   return fail(res, 404, 404, '接口不存在：' + pathname);
 }
 
@@ -582,8 +615,8 @@ async function handleApi(req, res, pathname, query) {
 function serveStatic(req, res, pathname) {
   let rel = decodeURIComponent(pathname);
   if (rel === '/' || rel === '') rel = '/index.html';
-  const file = path.join(ROOT, path.normalize(rel).replace(/^(\.\.[\\/])+/, ''));
-  if (!file.startsWith(ROOT)) return fail(res, 403, 403, '禁止访问');
+  const file = path.join(FRONTEND_DIR, path.normalize(rel).replace(/^(\.\.[\\/])+/, ''));
+  if (!file.startsWith(FRONTEND_DIR)) return fail(res, 403, 403, '禁止访问');
   fs.readFile(file, function (err, buf) {
     if (err) {
       res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' });

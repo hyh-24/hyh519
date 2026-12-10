@@ -1,4 +1,4 @@
-/* ==========================================================
+﻿/* ==========================================================
    转转 · 公共脚本：图标、状态栏、底部导航、瀑布流、交互
    作者：黄煜涵（hyh）  学号：24002120519  时间：2026-11
    ========================================================== */
@@ -48,15 +48,18 @@
     close: '<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>',
     play: '<path d="M8 5l11 7-11 7z" fill="currentColor" stroke="none"/>',
     cart:
-      '<circle cx="9.6" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/>' +
-      '<path d="M3 4h2.2l2.4 10.2h10.7L20 7.2H6"/>',
+      '<path d="M5 4l2.2 9.5h10.5L20 7.5" fill="none"/>' +
+      '<path d="M10.5 8v3M9 9.5h3"/>' +
+      '<circle cx="8.5" cy="17.5" r="1.3" fill="currentColor" stroke="none"/>' +
+      '<circle cx="16.5" cy="17.5" r="1.3" fill="currentColor" stroke="none"/>',
     headset:
       '<path d="M4.6 14.5v-2.3a7.4 7.4 0 0 1 14.8 0v2.3"/>' +
       '<rect x="2.8" y="13" width="3.6" height="6" rx="1.7"/><rect x="17.6" y="13" width="3.6" height="6" rx="1.7"/>' +
       '<path d="M19.8 19v.5a2.3 2.3 0 0 1-2.3 2.3H13"/>',
     truck:
-      '<path d="M2.6 7.4h10.2v9H2.6z"/><path d="M12.8 11h3.8l3 3.2v2.2h-6.8z"/>' +
-      '<circle cx="6.4" cy="18.4" r="1.5"/><circle cx="16.6" cy="18.4" r="1.5"/>',
+      '<path d="M5.6 7.4h12.8v10.2H5.6z" fill="none"/>' +
+      '<path d="M8 10.4l4 4 4-4"/>' +
+      '<path d="M8 14h8"/>',
     refund:
       '<path d="M4.2 6h12.4a3.4 3.4 0 0 1 0 6.8H9"/><path d="M8.6 9.6L5.2 13l3.4 3.4"/>',
     tag:
@@ -77,7 +80,8 @@
       '<path d="M12 3.4l6.8 2.4v5.7c0 4.2-2.8 7.1-6.8 8.9-4-1.8-6.8-4.7-6.8-8.9V5.8z"/><path d="M9 12l2.1 2.1 4-4.2"/>',
     van:
       '<path d="M2.6 7h10v9h-10zM12.6 10.4h3.9l3 3.2V16h-6.9z"/>' +
-      '<circle cx="6.4" cy="18" r="1.5"/><circle cx="16.4" cy="18" r="1.5"/>',
+      '<circle cx="6.4" cy="18" r="1.5" fill="currentColor" stroke="none"/>' +
+      '<circle cx="16.4" cy="18" r="1.5" fill="currentColor" stroke="none"/>',
     fireBadge:
       '<path d="M12.9 2.6c.5 3-1.3 4.7-2.8 6.3-1.4 1.5-2.6 3-2.6 5.1a4.2 4.2 0 0 0 8.4.2c0-2.3-1.2-4-2.4-5.4-.3 1-.9 1.8-1.8 2.2.9-3-.2-6.2-2.8-8.4z" fill="currentColor" stroke="none"/>'
   };
@@ -225,8 +229,13 @@
   }
 
   function syncStars(root) {
-    let favs = getFavs();
     let stars = (root || document).querySelectorAll('[data-star]');
+    /* 未登录时不显示任何收藏高亮 */
+    if (!ZZApi.token) {
+      for (let i = 0; i < stars.length; i++) stars[i].classList.remove('hyh-on');
+      return;
+    }
+    let favs = getFavs();
     for (let i = 0; i < stars.length; i++) {
       let id = stars[i].getAttribute('data-id');
       stars[i].classList.toggle('hyh-on', favs.indexOf(id) > -1);
@@ -272,7 +281,7 @@
           '<div class="hyh-p-media">' +
           '<button class="hyh-p-star" data-star data-id="' + p.id + '" aria-label="收藏">' +
           '<span class="hyh-ico" data-ico="star"></span></button>' +
-          '<img src="assets/img/' + p.img + '" alt="' + p.title + '">' +
+          '<img src="images/' + p.img + '" alt="' + p.title + '">' +
           '</div>' +
           '<p class="hyh-p-title">' +
           (p.condition ? '<span class="hyh-q-badge">' + p.condition + '</span>' : '') +
@@ -330,6 +339,11 @@
       /* 已登录时显示退出登录按钮 */
       let logoutBtn = document.querySelector('[data-logout]');
       if (logoutBtn) logoutBtn.style.display = 'inline-block';
+      /* 已登录时头像和名字不再跳登录页 */
+      let avatarLink = document.querySelector('[data-avatar-link]');
+      let nameLink = document.querySelector('[data-name-link]');
+      if (avatarLink) avatarLink.setAttribute('href', 'javascript:;');
+      if (nameLink) nameLink.setAttribute('href', 'javascript:;');
     }
   }
 
@@ -507,8 +521,8 @@
     return variants
       .map(function (v) {
         return (
-          '<div class="hyh-sku' + (v.on ? ' on' : '') + '" data-price="' + v.price + '" data-img="assets/img/' + p.img + '">' +
-          '<span class="hyh-thumb"><img src="assets/img/' + p.img + '" alt=""><i class="hyh-q">' + p.condition + '</i><i class="hyh-cap">' + cap + '</i></span>' +
+          '<div class="hyh-sku' + (v.on ? ' on' : '') + '" data-price="' + v.price + '" data-img="images/' + p.img + '">' +
+          '<span class="hyh-thumb"><img src="images/' + p.img + '" alt=""><i class="hyh-q">' + p.condition + '</i><i class="hyh-cap">' + cap + '</i></span>' +
           '<span class="hyh-p">¥' + v.price + '</span></div>'
         );
       })
@@ -520,7 +534,7 @@
     document.title = p.title + ' - 转转';
     let hero = page.querySelector('[data-hero]');
     if (hero) {
-      hero.src = 'assets/img/' + p.img;
+      hero.src = 'images/' + p.img;
       hero.alt = p.title;
     }
     let count = page.querySelector('[data-d-count]');
@@ -670,7 +684,7 @@
     return (
       '<article class="hyh-res-item">' +
       '<a class="hyh-res-media" href="detail.html?id=' + p.id + '">' +
-      '<img src="assets/img/' + p.img + '" alt="' + p.title + '">' +
+      '<img src="images/' + p.img + '" alt="' + p.title + '">' +
       '<span class="hyh-res-live">直播中</span>' +
       '</a>' +
       '<div class="hyh-res-body">' +
@@ -775,7 +789,7 @@
       if (!totalCount) {
         wrap.innerHTML =
           '<div class="hyh-empty-wrap">' +
-          '<img src="assets/img/empty-box.svg" alt="暂无结果">' +
+          '<img src="images/empty-box.svg" alt="暂无结果">' +
           '<p>没有找到「' + q + '」相关宝贝</p>' +
           '<p class="hyh-empty-sub">试试调整筛选条件，或换个关键词</p>' +
           '</div>';
@@ -829,7 +843,7 @@
         return;
       }
       let brand = results[0].brand;
-      let logo = brand === '苹果' ? '<img src="assets/img/apple.svg" alt="苹果">' : '<span>' + brand.slice(0, 1) + '</span>';
+      let logo = brand === '苹果' ? '<img src="images/apple.svg" alt="苹果">' : '<span>' + brand.slice(0, 1) + '</span>';
       brandWrap.innerHTML =
         '<span class="hyh-brand-logo">' + logo + '</span>' +
         '<b>' + brand + '</b>' +
@@ -843,7 +857,7 @@
         return (
           '<a class="hyh-model-card" href="detail.html?id=' + p.id + '">' +
           '<span class="hyh-rank">' + (i + 1) + '</span>' +
-          '<span class="hyh-model-thumb"><img src="assets/img/' + p.img + '" alt=""></span>' +
+          '<span class="hyh-model-thumb"><img src="images/' + p.img + '" alt=""></span>' +
           '<span class="hyh-model-name">' + p.title.slice(0, 14) + '</span>' +
           '<span class="hyh-model-price">¥' + p.price + '</span>' +
           '</a>'
@@ -1249,35 +1263,6 @@
     clearTimeout(showTip.timer);
     showTip.timer = setTimeout(() => el.classList.remove('show'), 1800);
   };
-
-  /* 注册页：前端校验 + 调用 /api/register */
-  const regForm = document.querySelector('[data-register-form]');
-  if (regForm) {
-    regForm.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const phone = regForm.phone.value.trim();
-      const pwd = regForm.password.value;
-      const confirm = regForm.confirm.value;
-      const agreed = document.querySelector('[data-agree].hyh-on');
-      if (!/^1\d{10}$/.test(phone)) return showTip('请输入 11 位手机号');
-      if (pwd.length < 6) return showTip('密码至少 6 位');
-      if (pwd !== confirm) return showTip('两次输入的密码不一致');
-      if (!agreed) return showTip('请先阅读并同意协议');
-      try {
-        const res = await fetch('/api/register', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ phone, password: pwd })
-        });
-        const json = await res.json();
-        if (json.code !== 0) return showTip(json.message || '注册失败');
-        showTip('注册成功，正在跳转登录');
-        setTimeout(() => { location.href = 'login.html'; }, 900);
-      } catch (err) {
-        showTip('请通过本地服务访问以完成注册');
-      }
-    });
-  }
 
   /* 详情页：AI 导购点评 */
   const aiBtn = document.querySelector('[data-ai-ask]');

@@ -9,8 +9,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>转转后台管理</title>
-<link rel="stylesheet" href="assets/css/huangyuhan.css">
-<link rel="stylesheet" href="assets/css/admin.css">
+<link rel="stylesheet" href="css/huangyuhan.css">
+<link rel="stylesheet" href="css/admin.css">
 </head>
 <body>
 
@@ -161,6 +161,7 @@
           <div class="hyh-search-bar">
             <input type="search" id="favoriteSearch" placeholder="搜索用户手机号 / 商品 ID">
           </div>
+          <button class="hyh-btn hyh-btn--primary" id="favoriteAddBtn">＋ 新增收藏</button>
         </div>
         <div class="hyh-table-wrap">
           <table class="hyh-table">
@@ -270,7 +271,36 @@
   </div>
 </div>
 
+<!-- 编辑收藏弹窗（居中） -->
+<div class="hyh-modal" id="favoriteEditModal" hidden>
+  <div class="hyh-modal-mask" id="favoriteEditCancelMask"></div>
+  <div class="hyh-modal-card">
+    <h3 class="hyh-modal-title">编辑收藏</h3>
+    <form id="favoriteEditForm">
+      <input type="hidden" name="favId">
+      <label class="hyh-modal-full">用户手机号<input name="user_phone" required placeholder="如 13800138000"></label>
+      <label class="hyh-modal-full">商品 ID<input name="product_id" required placeholder="如 iphone-13-256"></label>
+      <div class="hyh-modal-actions">
+        <button type="button" class="hyh-btn hyh-btn--ghost" id="favoriteEditCancel">取消</button>
+        <button type="submit" class="hyh-btn hyh-btn--primary">保存</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- 用户详情弹窗（居中） -->
+<div class="hyh-modal" id="userDetailModal" hidden>
+  <div class="hyh-modal-mask" id="userDetailCancelMask"></div>
+  <div class="hyh-modal-card">
+    <h3 class="hyh-modal-title">用户详情</h3>
+    <div id="userDetailBody" style="padding:10px 0;line-height:2;font-size:14px;"></div>
+    <div class="hyh-modal-actions">
+      <button type="button" class="hyh-btn hyh-btn--primary" id="userDetailClose">关闭</button>
+    </div>
+  </div>
+</div>
+
 <div class="hyh-toast" id="toast"></div>
-<script src="assets/js/admin.js"></script>
+<script src="js/admin.js"></script>
 </body>
 </html>

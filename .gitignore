@@ -6,3 +6,8 @@ npm-debug.log*
 .screenshots/
 .trae-html-share-packages/
 ~$*
+
+# sanji 项目敏感与运行时文件
+sanji/backend/*.bat
+sanji/backend/data/*.db
+sanji/backend/data/*.db-journal
