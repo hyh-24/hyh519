@@ -1,0 +1,160 @@
+﻿<!DOCTYPE html>
+<!--
+  转转 App 首页：搜索入口、频道分类、活动轮播、回收banner、商品瀑布流
+  作者：黄煜涵（hyh）  学号：24002120519  时间：2026-11
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>转转 - 二手交易平台</title>
+<link rel="stylesheet" href="css/iconfont.css">
+<link rel="stylesheet" href="css/huangyuhan.css">
+</head>
+<body>
+<div class="hyh-app">
+
+  <header class="hyh-topbar">
+    <div class="hyh-home-top">
+      <a class="hyh-search-pill" href="search.html">
+        <span class="hyh-ico" data-ico="search"></span>
+        <span class="hyh-ph">oppo 手机</span>
+        <span class="hyh-divider"></span>
+        <span class="hyh-do-search">搜索</span>
+      </a>
+      <a class="hyh-msg-btn" href="javascript:;" data-toast="暂无新消息">
+        <span class="hyh-ico" data-ico="message"></span>
+        <i class="hyh-dot"></i>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- 频道 -->
+    <nav class="hyh-channels">
+      <a class="hyh-channel hyh-active" href="index.html">
+        <img class="hyh-channel-ico" src="images/ch-recommend.svg" alt="推荐">
+        推荐
+      </a>
+      <a class="hyh-channel" href="javascript:;" data-channel="奢品馆">
+        <img class="hyh-channel-ico" src="images/ch-luxury.svg" alt="奢品馆">
+        奢品馆
+      </a>
+      <a class="hyh-channel" href="javascript:;" data-channel="电子城">
+        <img class="hyh-channel-ico" src="images/ch-digital.svg" alt="电子城">
+        电子城
+      </a>
+      <a class="hyh-channel" href="javascript:;" data-channel="玩乐好物">
+        <img class="hyh-channel-ico" src="images/ch-play.svg" alt="玩乐好物">
+        玩乐好物
+      </a>
+    </nav>
+
+    <!-- 分类入口 -->
+    <div class="hyh-cat-grid">
+      <a class="hyh-cat-item" href="search.html"><img src="images/phone-dark.svg" alt="手机"><span>手机</span></a>
+      <a class="hyh-cat-item" href="search.html"><img src="images/tablet-silver.svg" alt="平板"><span>平板</span></a>
+      <a class="hyh-cat-item" href="search.html"><img src="images/laptop.svg" alt="笔记本"><span>笔记本</span></a>
+      <a class="hyh-cat-item" href="search.html"><img src="images/watch.svg" alt="腕表"><span>腕表</span></a>
+      <a class="hyh-cat-item" href="search.html"><img src="images/bike.svg" alt="骑行"><span>骑行</span></a>
+      <a class="hyh-cat-item" href="search.html"><img src="images/bag-brown.svg" alt="大牌包袋"><span>大牌包袋</span></a>
+      <a class="hyh-cat-item" href="search.html"><img src="images/cue.svg" alt="台球杆"><span>台球杆</span></a>
+      <a class="hyh-cat-item" href="search.html"><img src="images/camera.svg" alt="摄影航拍"><span>摄影航拍</span></a>
+      <a class="hyh-cat-item" href="search.html"><img src="images/car.svg" alt="新能源汽车"><span>新能源汽车</span></a>
+      <a class="hyh-cat-item" href="search.html"><img src="images/gamepad.svg" alt="游戏交易"><span>游戏交易</span></a>
+    </div>
+
+    <!-- 首页 banner 轮播 -->
+    <section class="hyh-banner" data-banner aria-label="活动推荐">
+      <div class="hyh-banner-track" data-banner-track>
+        <a class="hyh-banner-slide hyh-banner-slide--1" href="search-result.html?q=iphone">
+          <span class="hyh-banner-txt">
+            <span class="hyh-banner-tag">官方验</span>
+            <span class="hyh-banner-title">一机一验 放心买</span>
+            <span class="hyh-banner-sub">16 项检测 · 180 天质保</span>
+          </span>
+          <img src="images/phone-pink.svg" alt="官方验手机">
+        </a>
+        <a class="hyh-banner-slide hyh-banner-slide--2" href="search-result.html?q=ipad">
+          <span class="hyh-banner-txt">
+            <span class="hyh-banner-tag hyh-banner-tag--dark">以旧换新</span>
+            <span class="hyh-banner-title">旧机最高补贴 ¥1200</span>
+            <span class="hyh-banner-sub">免费上门估价 · 当场打款</span>
+          </span>
+          <img src="images/tablet-dark.svg" alt="以旧换新平板">
+        </a>
+        <a class="hyh-banner-slide hyh-banner-slide--3" href="search-result.html?q=包">
+          <span class="hyh-banner-txt">
+            <span class="hyh-banner-tag hyh-banner-tag--dark">奢侈品</span>
+            <span class="hyh-banner-title">包袋腕表 高价回收</span>
+            <span class="hyh-banner-sub">中检鉴定 · 顺丰包邮</span>
+          </span>
+          <img src="images/bag-brown.svg" alt="奢侈品回收">
+        </a>
+      </div>
+      <div class="hyh-banner-dots" data-banner-dots>
+        <button class="hyh-banner-dot hyh-on" type="button" aria-label="第 1 张"></button>
+        <button class="hyh-banner-dot" type="button" aria-label="第 2 张"></button>
+        <button class="hyh-banner-dot" type="button" aria-label="第 3 张"></button>
+      </div>
+    </section>
+
+    <!-- 转转回收 -->
+    <section class="hyh-recycle">
+      <a class="hyh-sec-head" href="javascript:;" data-toast="转转回收：100+ 品类免费估价">
+        转转回收
+        <span class="hyh-ico" data-ico="right"></span>
+      </a>
+
+      <div class="hyh-recycle-row">
+        <div class="hyh-rec-item hyh-rec-item--main">
+          <div class="hyh-rec-thumb">
+            <img src="images/phone-blue.svg" alt="vivo 手机">
+            <span class="hyh-hot">热门</span>
+          </div>
+          <div class="hyh-rec-txt">
+            <div class="hyh-name">vivo S50 元気版 <span class="hyh-switch">更换</span></div>
+            <div class="hyh-price"><small>¥</small>1835</div>
+            <div class="hyh-sub">手机数码上门回收</div>
+          </div>
+        </div>
+
+        <div class="hyh-rec-item hyh-rec-item--bag">
+          <div class="hyh-rec-thumb"><img src="images/bag-brown.svg" alt="奢侈品"></div>
+          <div class="hyh-rec-txt"><div class="hyh-sub">奢侈品</div></div>
+        </div>
+
+        <div class="hyh-rec-item hyh-rec-item--cat">
+          <div class="hyh-imgs">
+            <img src="images/shoe-flat.svg" alt="品类">
+            <img src="images/jewelry.svg" alt="品类">
+          </div>
+          <div class="hyh-sub">100+品类<br>闲置换钱</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 商品瀑布流 -->
+    <div class="hyh-waterfall" data-products="home"></div>
+  </main>
+
+  <button class="hyh-back-top hyh-back-top--hide" type="button"
+          data-back-top data-back-top-auto aria-label="回到顶部">
+    <span class="hyh-ico" data-ico="up"></span>
+  </button>
+
+  
+  <footer class="hyh-footer">
+    <p>转转二手交易平台 · 《高级网页设计I》三级项目</p>
+    <p>© 2026 黄煜涵 24002120519 · 教学演示站点，非真实交易</p>
+  </footer>
+
+  <div data-tabbar="home"></div>
+</div>
+
+<script src="js/products.js"></script>
+<script src="js/api.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

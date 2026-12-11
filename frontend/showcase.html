@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<!--
+  姓名：黄煜涵 | 学号：24002120519 |
+  时间：2026-11-25 | 大模型：DeepSeek-V4.1-Flash
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LLM 实践测试展示 · 黄煜涵 课程项目</title>
+  <link rel="stylesheet" href="./css/hyh_style.css" />
+  <link rel="stylesheet" href="./css/hyh_showcase.css" />
+</head>
+<body>
+  <div class="hyh_page hyh_page--showcase">
+    <header class="hyh_topbar">
+      <a class="hyh_back" href="./index.html">← 返回首页</a>
+      <span class="hyh_badge">LLM 实践测试</span>
+    </header>
+
+    <main class="hyh_card">
+      <p class="hyh_kicker">LLM PRACTICE SHOWCASE</p>
+      <h1 class="hyh_title">LLM 实践测试展示</h1>
+      <p class="hyh_subtitle">大模型对话、多平台切换、知识库问答、图像识别与语音识别的实际运行效果</p>
+
+      <section class="hyh_showcase">
+        <article class="hyh_showcase-item hyh_showcase-item--full">
+          <a class="hyh_showcase-link" href="./images/hyh_showcase_home.png" target="_blank" rel="noopener">
+            <img class="hyh_showcase-img" src="./images/hyh_showcase_home.png" alt="课程项目首页与页面导航" loading="lazy" />
+          </a>
+          <div class="hyh_showcase-body">
+            <div class="hyh_showcase-head">
+              <p class="hyh_showcase-name">项目首页</p>
+              <span class="hyh_showcase-tag">总览</span>
+            </div>
+            <p class="hyh_showcase-desc">课程项目首页，展示姓名、学号与全部功能页面的导航入口。</p>
+          </div>
+        </article>
+
+        <article class="hyh_showcase-item">
+          <a class="hyh_showcase-link" href="./images/hyh_showcase_chat_siliconflow.png" target="_blank" rel="noopener">
+            <img class="hyh_showcase-img" src="./images/hyh_showcase_chat_siliconflow.png" alt="美食街客服使用硅基流动模型回答营业时间" loading="lazy" />
+          </a>
+          <div class="hyh_showcase-body">
+            <div class="hyh_showcase-head">
+              <p class="hyh_showcase-name">美食街客服 · 硅基流动</p>
+              <span class="hyh_showcase-tag">提示词工程</span>
+            </div>
+            <p class="hyh_showcase-desc">system 提示词限定只回答营业时间、招牌菜与配送范围；提问“你们几点开始营业？”得到 10:00-22:00 的规范回答。</p>
+          </div>
+        </article>
+
+        <article class="hyh_showcase-item">
+          <a class="hyh_showcase-link" href="./images/hyh_showcase_chat_qiniu.png" target="_blank" rel="noopener">
+            <img class="hyh_showcase-img" src="./images/hyh_showcase_chat_qiniu.png" alt="美食街客服切换到七牛云模型回答招牌菜" loading="lazy" />
+          </a>
+          <div class="hyh_showcase-body">
+            <div class="hyh_showcase-head">
+              <p class="hyh_showcase-name">美食街客服 · 七牛云</p>
+              <span class="hyh_showcase-tag">多平台热切换</span>
+            </div>
+            <p class="hyh_showcase-desc">下拉框切到七牛云 qiniu/conatus-free，人设与规则保持不变，回答招牌菜推荐，验证平台可替换性。</p>
+          </div>
+        </article>
+
+        <article class="hyh_showcase-item">
+          <a class="hyh_showcase-link" href="./images/hyh_showcase_service.png" target="_blank" rel="noopener">
+            <img class="hyh_showcase-img" src="./images/hyh_showcase_service.png" alt="在线客服回答订单发货问题" loading="lazy" />
+          </a>
+          <div class="hyh_showcase-body">
+            <div class="hyh_showcase-head">
+              <p class="hyh_showcase-name">在线客服</p>
+              <span class="hyh_showcase-tag">大模型对话</span>
+            </div>
+            <p class="hyh_showcase-desc">客服小七基于硅基流动 Qwen2.5-7B-Instruct，回答“订单什么时候发货？”并给出后续处理建议。</p>
+          </div>
+        </article>
+
+        <article class="hyh_showcase-item">
+          <a class="hyh_showcase-link" href="./images/hyh_showcase_kb.png" target="_blank" rel="noopener">
+            <img class="hyh_showcase-img" src="./images/hyh_showcase_kb.png" alt="知识库问答页面展示文档解析与引用来源" loading="lazy" />
+          </a>
+          <div class="hyh_showcase-body">
+            <div class="hyh_showcase-head">
+              <p class="hyh_showcase-name">知识库问答</p>
+              <span class="hyh_showcase-tag">RAG</span>
+            </div>
+            <p class="hyh_showcase-desc">上传 DOCX 自动解析并分段入库，提问后依据知识库资料作答，并标注引用资料与匹配度。</p>
+          </div>
+        </article>
+
+        <article class="hyh_showcase-item">
+          <a class="hyh_showcase-link" href="./images/hyh_showcase_vision.png" target="_blank" rel="noopener">
+            <img class="hyh_showcase-img" src="./images/hyh_showcase_vision.png" alt="图像识别页面展示上传帽子图片并返回中文描述" loading="lazy" />
+          </a>
+          <div class="hyh_showcase-body">
+            <div class="hyh_showcase-head">
+              <p class="hyh_showcase-name">图像识别</p>
+              <span class="hyh_showcase-tag">多模态</span>
+            </div>
+            <p class="hyh_showcase-desc">上传棒球帽图片，由 Qwen3-VL-8B-Instruct 返回中文描述，涵盖主体、颜色、材质与场景。</p>
+          </div>
+        </article>
+
+        <article class="hyh_showcase-item">
+          <a class="hyh_showcase-link" href="./images/hyh_showcase_asr.png" target="_blank" rel="noopener">
+            <img class="hyh_showcase-img" src="./images/hyh_showcase_asr.png" alt="语音识别页面展示音频转写文字与耗时" loading="lazy" />
+          </a>
+          <div class="hyh_showcase-body">
+            <div class="hyh_showcase-head">
+              <p class="hyh_showcase-name">语音识别</p>
+              <span class="hyh_showcase-tag">语音转文字</span>
+            </div>
+            <p class="hyh_showcase-desc">上传 22 秒语音，由七牛 Qwen-Audio-3.0-ASR-Flash 转写为文字，并显示模型、音频时长、耗时与字数。</p>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <footer class="hyh_footer">黄煜涵 · 24002120519 · 2026</footer>
+  </div>
+</body>
+</html>

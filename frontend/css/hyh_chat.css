@@ -1,0 +1,326 @@
+/*
+  姓名：黄煜涵 | 学号：24002120519 |
+  时间：2026-11-25 | 大模型：DeepSeek-V4.1-Flash
+  说明：chat.html 专用样式（AI 聊天窗口）
+*/
+
+/* 聊天页加宽 */
+.hyh_page--wide {
+  max-width: 1000px;
+}
+
+/* ---------- 对话区域 ---------- */
+.hyh_chat {
+  margin-top: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.hyh_chat-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.hyh_chat-title {
+  font-size: 13px;
+  letter-spacing: 0.16em;
+  color: var(--hyh_sub);
+}
+
+.hyh_chat-bar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hyh_chat-provider-label {
+  font-size: 12px;
+  color: var(--hyh_sub);
+}
+
+.hyh_chat-provider {
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  color: var(--hyh_text);
+  border: 1px solid rgba(129, 140, 248, 0.3);
+  background: rgba(129, 140, 248, 0.1);
+  outline: none;
+  cursor: pointer;
+}
+
+.hyh_chat-provider:focus {
+  border-color: rgba(94, 234, 212, 0.55);
+}
+
+.hyh_chat-clear {
+  font-size: 12px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(129, 140, 248, 0.3);
+  background: rgba(129, 140, 248, 0.1);
+  color: var(--hyh_sub);
+  cursor: pointer;
+  transition: color 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+}
+
+.hyh_chat-clear:hover {
+  color: var(--hyh_text);
+  border-color: rgba(94, 234, 212, 0.5);
+  background: rgba(94, 234, 212, 0.1);
+}
+
+/* ---------- 消息滚动区 ---------- */
+.hyh_chat-log {
+  height: 52vh;
+  min-height: 360px;
+  overflow-y: auto;
+  padding: 20px;
+  border-radius: 18px;
+  border: 1px solid var(--hyh_line);
+  background: rgba(4, 8, 18, 0.45);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  scroll-behavior: smooth;
+}
+
+.hyh_chat-log::-webkit-scrollbar {
+  width: 6px;
+}
+
+.hyh_chat-log::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.3);
+}
+
+/* ---------- 空状态 ---------- */
+.hyh_chat-empty {
+  margin: auto;
+  max-width: 520px;
+  text-align: center;
+  padding: 10px;
+}
+
+.hyh_chat-empty-title {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--hyh_text);
+}
+
+.hyh_chat-empty-text {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--hyh_sub);
+}
+
+.hyh_chat-hints {
+  margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hyh_chat-hint {
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px dashed rgba(129, 140, 248, 0.35);
+  background: rgba(129, 140, 248, 0.08);
+  color: var(--hyh_sub);
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+}
+
+.hyh_chat-hint:hover {
+  color: var(--hyh_text);
+  border-color: rgba(94, 234, 212, 0.5);
+  background: rgba(94, 234, 212, 0.1);
+}
+
+/* ---------- 消息气泡 ---------- */
+.hyh_chat-msg {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 82%;
+  animation: hyh_chat-in 0.28s ease both;
+}
+
+.hyh_chat-msg--user {
+  align-self: flex-end;
+  align-items: flex-end;
+}
+
+.hyh_chat-msg--assistant {
+  align-self: flex-start;
+  align-items: flex-start;
+}
+
+.hyh_chat-role {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: rgba(147, 163, 196, 0.7);
+}
+
+.hyh_chat-bubble {
+  padding: 12px 16px;
+  border-radius: 16px;
+  font-size: 14px;
+  line-height: 1.75;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.hyh_chat-msg--user .hyh_chat-bubble {
+  color: #eafffb;
+  background: linear-gradient(135deg, rgba(94, 234, 212, 0.2), rgba(129, 140, 248, 0.26));
+  border: 1px solid rgba(94, 234, 212, 0.35);
+  border-bottom-right-radius: 6px;
+}
+
+.hyh_chat-msg--assistant .hyh_chat-bubble {
+  color: var(--hyh_text);
+  background: rgba(148, 163, 184, 0.08);
+  border: 1px solid var(--hyh_line);
+  border-bottom-left-radius: 6px;
+}
+
+.hyh_chat-msg--error .hyh_chat-bubble {
+  color: #fecdd3;
+  background: rgba(251, 113, 133, 0.1);
+  border-color: rgba(251, 113, 133, 0.35);
+}
+
+/* 打字中提示 */
+.hyh_chat-typing {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 14px 18px;
+}
+
+.hyh_chat-typing i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--hyh_accent);
+  opacity: 0.35;
+  animation: hyh_chat-dot 1.2s infinite ease-in-out;
+}
+
+.hyh_chat-typing i:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.hyh_chat-typing i:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes hyh_chat-dot {
+  0%,
+  80%,
+  100% {
+    opacity: 0.25;
+    transform: translateY(0);
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes hyh_chat-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- 输入区 ---------- */
+.hyh_chat-composer {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 16px;
+  border: 1px solid var(--hyh_line);
+  background: rgba(148, 163, 184, 0.05);
+  transition: border-color 0.25s ease;
+}
+
+.hyh_chat-composer:focus-within {
+  border-color: rgba(94, 234, 212, 0.45);
+}
+
+.hyh_chat-input {
+  flex: 1;
+  resize: none;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--hyh_text);
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.7;
+  padding: 8px 6px;
+  max-height: 150px;
+}
+
+.hyh_chat-input::placeholder {
+  color: rgba(147, 163, 196, 0.55);
+}
+
+.hyh_chat-send {
+  flex-shrink: 0;
+  padding: 10px 22px;
+  border-radius: 12px;
+  border: 1px solid rgba(94, 234, 212, 0.45);
+  background: linear-gradient(135deg, rgba(94, 234, 212, 0.24), rgba(129, 140, 248, 0.3));
+  color: var(--hyh_text);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, opacity 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hyh_chat-send:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(94, 234, 212, 0.18);
+}
+
+.hyh_chat-send:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.hyh_chat-tip {
+  font-size: 12px;
+  color: rgba(147, 163, 196, 0.55);
+  text-align: center;
+}
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 640px) {
+  .hyh_chat-log {
+    height: 55vh;
+    min-height: 300px;
+    padding: 14px;
+  }
+
+  .hyh_chat-msg {
+    max-width: 92%;
+  }
+
+  .hyh_chat-send {
+    padding: 10px 16px;
+  }
+}

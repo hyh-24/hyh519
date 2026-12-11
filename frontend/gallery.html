@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<!--
+  姓名：黄煜涵 | 学号：24002120519 |
+  时间：2026-11-20 | 大模型：DeepSeek-V4.1-Flash
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>图文列表 · 黄煜涵 课程项目</title>
+  <link rel="stylesheet" href="./css/hyh_style.css" />
+  <link rel="stylesheet" href="./css/hyh_gallery.css" />
+</head>
+<body>
+  <canvas id="hyh_canvas" class="hyh_canvas"></canvas>
+
+  <div class="hyh_page hyh_page--wide">
+    <header class="hyh_topbar">
+      <a class="hyh_back" href="./index.html">← 返回首页</a>
+      <span class="hyh_badge">图文列表</span>
+    </header>
+
+    <main class="hyh_card">
+      <p class="hyh_kicker">TECH GALLERY</p>
+      <h1 class="hyh_title">科技图文列表</h1>
+      <p class="hyh_subtitle">图片与文字数据存储于 MySQL 数据表 hyh_gallery，由后端接口读取后展示</p>
+
+      <div class="hyh_api">
+        <span class="hyh_api-label">后端接口</span>
+        <a
+          class="hyh_api-link"
+          id="hyh_api_link"
+          href="http://localhost:8519/api/gallery"
+          target="_blank"
+          rel="noopener"
+        >/api/gallery</a>
+        <span class="hyh_api-count" id="hyh_api_count">加载中…</span>
+      </div>
+
+      <section class="hyh_gallery" id="hyh_gallery_list">
+        <p class="hyh_gallery-state" id="hyh_gallery_state">正在加载图文数据…</p>
+      </section>
+    </main>
+
+    <footer class="hyh_footer">黄煜涵 · 24002120519 · 2026</footer>
+  </div>
+
+  <script src="./js/hyh_canvas.js"></script>
+  <script src="./js/hyh_gallery.js"></script>
+</body>
+</html>

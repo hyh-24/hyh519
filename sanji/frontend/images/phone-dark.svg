@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" fill="none">
+  <defs>
+    <linearGradient id="darkBody" x1="74" y1="24" x2="170" y2="216" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#5d6472"/>
+      <stop offset=".45" stop-color="#3b414d"/>
+      <stop offset="1" stop-color="#23262e"/>
+    </linearGradient>
+    <linearGradient id="darkRim" x1="168" y1="30" x2="176" y2="210" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#0d1015" stop-opacity=".5"/>
+    </linearGradient>
+    <radialGradient id="darkGlow" cx="0" cy="0" r="1" gradientTransform="translate(100 58) rotate(48) scale(120)">
+      <stop stop-color="#fff" stop-opacity=".25"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="120" cy="217" rx="56" ry="8" fill="#0c0d14" opacity=".1"/>
+  <g transform="rotate(-7 120 120)">
+    <rect x="75" y="24" width="90" height="192" rx="23" fill="url(#darkBody)"/>
+    <rect x="76.4" y="25.4" width="87.2" height="189.2" rx="21.8" stroke="url(#darkRim)" stroke-width="1.3"/>
+    <rect x="75" y="24" width="90" height="192" rx="23" fill="url(#darkGlow)"/>
+    <rect x="84" y="39" width="52" height="30" rx="12" fill="#333844" stroke="#4c5361" stroke-width=".9"/>
+    <circle cx="99" cy="54" r="8" fill="#11141a" stroke="#59606f" stroke-width="1.3"/>
+    <circle cx="99" cy="54" r="3.2" fill="#6b7486"/>
+    <circle cx="117" cy="54" r="8" fill="#11141a" stroke="#59606f" stroke-width="1.3"/>
+    <circle cx="117" cy="54" r="3.2" fill="#6b7486"/>
+    <circle cx="127" cy="47" r="2.6" fill="#ffe9b0"/>
+    <circle cx="120" cy="139" r="11" fill="none" stroke="#8d95a5" stroke-width="1.6" opacity=".5"/>
+    <path d="M120 132.5c2.4 0 4 1.7 4 3.9 0 3-2.6 5.2-4 6.6-1.4-1.4-4-3.6-4-6.6 0-2.2 1.6-3.9 4-3.9z" fill="#9aa2b2" opacity=".5"/>
+    <rect x="84" y="189" width="72" height="3.4" rx="1.7" fill="#6d7584" opacity=".35"/>
+  </g>
+</svg>

@@ -1,33 +1,13 @@
-# 嵌套子仓库的 .git 目录（避免重复提交）
-webhyh/.git/
-hyh/.git/
-
-# 依赖与构建产物
-**/node_modules/
-dist/
-build/
-
-# 临时目录与工作文件
-.docx_check/
-.docx_report/
-.docx_temp/
-.trae-html-share-packages/
-.trae/
-.vscode/
-.screenshots/
-.tmpedge/
-.trae-cn/
-~$*
-*.pyc
-__pycache__/
-
-# 系统垃圾
-Thumbs.db
-.DS_Store
-Desktop.ini
-
-# 本地私有
+node_modules/
 .env
-.env.local
-*.log
-start-with-ai.bat
+backend/uploads/
+npm-debug.log*
+.DS_Store
+.screenshots/
+.trae-html-share-packages/
+~$*
+
+# sanji 项目敏感与运行时文件
+sanji/backend/*.bat
+sanji/backend/data/*.db
+sanji/backend/data/*.db-journal

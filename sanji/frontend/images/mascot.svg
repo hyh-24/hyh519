@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" fill="none">
+  <defs>
+    <linearGradient id="mascotBody" x1="60" y1="50" x2="180" y2="200" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ffab5e"/>
+      <stop offset=".55" stop-color="#ff8636"/>
+      <stop offset="1" stop-color="#f2651f"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="120" cy="210" rx="52" ry="8" fill="#0c0d14" opacity=".08"/>
+  <g>
+    <path d="M74 92c-6-18 8-36 46-36s52 18 46 36c-2 6-6 8-6 8l-40-6-40 6s-4-2-6-8z" fill="#ff9a4a" opacity=".55"/>
+    <ellipse cx="120" cy="146" rx="62" ry="60" fill="url(#mascotBody)"/>
+    <ellipse cx="120" cy="158" rx="44" ry="42" fill="#ffd7b4" opacity=".45"/>
+    <circle cx="100" cy="136" r="6" fill="#3a2418"/>
+    <circle cx="140" cy="136" r="6" fill="#3a2418"/>
+    <circle cx="102" cy="134" r="2" fill="#fff"/>
+    <circle cx="142" cy="134" r="2" fill="#fff"/>
+    <path d="M108 154c4 6 20 6 24 0" stroke="#3a2418" stroke-width="3" stroke-linecap="round" fill="none"/>
+    <ellipse cx="88" cy="150" rx="7" ry="4" fill="#ff8f8f" opacity=".55"/>
+    <ellipse cx="152" cy="150" rx="7" ry="4" fill="#ff8f8f" opacity=".55"/>
+    <path d="M58 150c-10 4-14 14-10 22" stroke="#f2651f" stroke-width="9" stroke-linecap="round"/>
+    <path d="M182 150c10 4 14 14 10 22" stroke="#f2651f" stroke-width="9" stroke-linecap="round"/>
+    <path d="M70 196c-4 8-2 14 4 18M170 196c4 8 2 14-4 18" stroke="#f2651f" stroke-width="10" stroke-linecap="round"/>
+  </g>
+</svg>

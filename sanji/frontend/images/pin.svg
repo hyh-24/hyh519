@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" fill="none">
+  <defs>
+    <linearGradient id="pinPink" x1="60" y1="24" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ffb7c0"/>
+      <stop offset="1" stop-color="#ff7d93"/>
+    </linearGradient>
+    <linearGradient id="mapPink" x1="10" y1="110" x2="190" y2="150" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ffe3e6"/>
+      <stop offset="1" stop-color="#ffcfd6"/>
+    </linearGradient>
+  </defs>
+  <path d="M8 124c18-14 28-26 46-24s28 16 44 14 26-18 44-16 28 12 50 10v38H8z" fill="url(#mapPink)"/>
+  <path d="M8 134c22-10 34-16 54-12s30 12 48 8 26-14 42-12 26 8 40 6" stroke="#ffb3bf" stroke-width="1.6" fill="none" stroke-dasharray="5 5"/>
+  <g>
+    <path d="M100 34c19 0 34 15 34 34 0 24-34 50-34 50S66 92 66 68c0-19 15-34 34-34z" fill="url(#pinPink)"/>
+    <circle cx="100" cy="66" r="13" fill="#fff"/>
+    <circle cx="100" cy="66" r="6" fill="#ff8fa3"/>
+    <circle cx="146" cy="44" r="4" fill="#ffc531"/>
+    <path d="M138 74l4-8" stroke="#ffc531" stroke-width="2.4" stroke-linecap="round"/>
+    <circle cx="56" cy="96" r="2.6" fill="#ff8fa3"/>
+  </g>
+</svg>
