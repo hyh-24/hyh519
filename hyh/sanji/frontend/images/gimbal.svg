@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" fill="none">
+  <defs>
+    <linearGradient id="gbBody" x1="90" y1="60" x2="160" y2="200" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#43474f"/>
+      <stop offset=".5" stop-color="#262a31"/>
+      <stop offset="1" stop-color="#12141a"/>
+    </linearGradient>
+    <linearGradient id="gbArm" x1="120" y1="40" x2="170" y2="100" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#4b5059"/>
+      <stop offset="1" stop-color="#1b1e24"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="120" cy="206" rx="46" ry="7" fill="#0c0d14" opacity=".11"/>
+  <g transform="rotate(-5 120 130)">
+    <rect x="104" y="112" width="34" height="92" rx="15" fill="url(#gbBody)"/>
+    <rect x="110" y="122" width="22" height="32" rx="6" fill="#0b0d11" opacity=".7"/>
+    <circle cx="121" cy="171" r="7" fill="#5e646f"/>
+    <circle cx="121" cy="171" r="3" fill="#23262d"/>
+    <path d="M108 112c0-26 10-44 30-54" stroke="url(#gbArm)" stroke-width="12" fill="none" stroke-linecap="round"/>
+    <circle cx="140" cy="56" r="13" fill="#2c3038" stroke="#4d525c"/>
+    <circle cx="140" cy="56" r="5" fill="#767d8a"/>
+    <path d="M146 48l18-10" stroke="#3a3e47" stroke-width="9" stroke-linecap="round"/>
+    <rect x="158" y="18" width="30" height="16" rx="4" fill="#20242b" transform="rotate(-18 173 26)"/>
+  </g>
+</svg>

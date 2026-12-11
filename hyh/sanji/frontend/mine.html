@@ -1,0 +1,169 @@
+﻿<!DOCTYPE html>
+<!--
+  我的页：账号信息、资产、订单与快捷入口
+  作者：黄煜涵（hyh）  学号：24002120519  时间：2026-11
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>我的 - 转转</title>
+<link rel="stylesheet" href="css/iconfont.css">
+<link rel="stylesheet" href="css/huangyuhan.css">
+</head>
+<body>
+<div class="hyh-app hyh-app--gray">
+
+  <header class="hyh-topbar">
+
+    <div class="hyh-mine-head">
+      <a href="login.html" data-avatar-link><img class="hyh-avatar" src="images/mascot.svg" alt="头像"></a>
+      <div class="hyh-mine-info">
+        <a class="hyh-mine-name" href="login.html" data-name-link>
+          <span data-user-name>立即登录</span>
+          <span class="hyh-ico" data-ico="right"></span>
+        </a>
+        <div class="hyh-mine-desc" data-user-desc>开启转转世界，一起助力环保吧~</div>
+      </div>
+      <div class="hyh-mine-tools">
+        <a class="hyh-tool" href="javascript:;" data-toast="扫一扫"><span class="hyh-ico" data-ico="scan"></span></a>
+        <a class="hyh-tool" href="javascript:;" data-toast="消息中心"><span class="hyh-ico" data-ico="message"></span><i class="hyh-dot"></i></a>
+        <a class="hyh-tool" href="javascript:;" data-toast="设置"><span class="hyh-ico" data-ico="settings"></span></a>
+      </div>
+      <button class="hyh-logout-btn" data-logout style="display:none;">退出登录</button>
+    </div>
+  </header>
+
+  <main class="hyh-mine-body hyh-page">
+    <!-- 数据概览 -->
+    <section class="hyh-mcard hyh-stat-row">
+      <a href="javascript:;" data-toast="红包：暂无可用">
+        <div class="hyh-lb">红包</div>
+        <div class="hyh-num">0</div>
+      </a>
+      <a href="favorites.html">
+        <div class="hyh-lb">收藏</div>
+        <div class="hyh-num">0</div>
+      </a>
+      <a href="javascript:;" data-toast="足迹：最近浏览 0 件">
+        <div class="hyh-lb">足迹</div>
+        <div class="hyh-num">0</div>
+      </a>
+      <a href="javascript:;" data-toast="购物车还是空的">
+        <div class="hyh-lb">购物车</div>
+        <div class="hyh-num">0</div>
+      </a>
+      <a href="javascript:;" data-toast="订阅：暂无订阅内容">
+        <div class="hyh-lb">订阅</div>
+        <div class="hyh-num">0</div>
+      </a>
+    </section>
+
+    <!-- 购买 / 出售 -->
+    <section class="hyh-mcard hyh-mcard--trade">
+      <div class="hyh-trade-head">
+        <span>购买</span>
+        <span class="hyh-right">出售</span>
+      </div>
+      <div class="hyh-icon-row">
+        <a class="hyh-cell" href="javascript:;" data-toast="暂无待发货订单">
+          <span class="hyh-ico" data-ico="truck"></span>待发货
+        </a>
+        <a class="hyh-cell" href="javascript:;" data-toast="暂无待收货订单">
+          <span class="hyh-ico" data-ico="van"></span>待收货
+        </a>
+        <a class="hyh-cell" href="javascript:;" data-toast="暂无退款 / 售后记录">
+          <span class="hyh-ico" data-ico="refund"></span>退款/售后
+        </a>
+        <a class="hyh-cell" href="javascript:;" data-toast="还没有卖出的宝贝">
+          <span class="hyh-ico" data-ico="tag"></span>我卖的
+        </a>
+        <a class="hyh-cell" href="javascript:;" data-toast="还没有发布的宝贝">
+          <span class="hyh-ico" data-ico="publish"></span>我发布
+        </a>
+      </div>
+    </section>
+
+    <!-- 我的资产 -->
+    <section class="hyh-mcard">
+      <div class="hyh-mcard-head">
+        <h3>我的资产</h3>
+        <span class="hyh-hint">测一测，手机能卖多少钱？</span>
+      </div>
+      <div class="hyh-asset-row">
+        <div class="hyh-asset-thumb">
+          <img src="images/phone-blue.svg" alt="vivo S50">
+          <span class="hyh-hot">热门</span>
+        </div>
+        <div class="hyh-asset-main">
+          <div class="hyh-asset-price"><small>¥</small>1835<small>最高可卖</small></div>
+          <div class="hyh-asset-name">vivo S50 元気版 限时加价 <b>¥212</b></div>
+        </div>
+        <button class="hyh-asset-btn" data-toast="正在评估你的手机价值…">测一测</button>
+      </div>
+    </section>
+
+    <!-- 钱包 -->
+    <section class="hyh-mcard hyh-mcard--wallet">
+      <a class="hyh-wallet-cell" href="javascript:;" data-toast="分期商城">
+        <div class="hyh-v">299<small>元起</small></div>
+        <div class="hyh-lb">分期商城</div>
+      </a>
+      <a class="hyh-wallet-cell" href="javascript:;" data-toast="借款额度：5 万元">
+        <div class="hyh-v">5<small>万</small></div>
+        <div class="hyh-lb">借款</div>
+      </a>
+      <a class="hyh-wallet-cell" href="javascript:;" data-toast="转转租赁：1 元起租">
+        <div class="hyh-v">1<small>元起</small></div>
+        <div class="hyh-lb">转转租赁</div>
+      </a>
+      <a class="hyh-wallet-cell" href="javascript:;" data-toast="余额：¥0.00">
+        <div class="hyh-v">0<small>元</small></div>
+        <div class="hyh-lb">余额</div>
+      </a>
+      <a class="hyh-wallet-cell" href="javascript:;" data-toast="我的钱包">
+        <span class="hyh-ico" data-ico="wallet"></span>
+        <div class="hyh-lb">我的钱包</div>
+      </a>
+    </section>
+
+    <!-- 服务入口 -->
+    <nav class="hyh-quick-row">
+      <a class="hyh-q" href="javascript:;" data-toast="上门回收：免费上门，极速到账">
+        <i class="hyh-red-dot"></i>
+        <span class="hyh-ico" data-ico="van"></span>上门回收
+      </a>
+      <a class="hyh-q" href="javascript:;" data-toast="手机 3C 招商">
+        <span class="hyh-ico" data-ico="tag"></span>手机3C招商
+      </a>
+      <a class="hyh-q hyh-on" href="service.html">
+        <span class="hyh-ico" data-ico="shop"></span>租享生活
+      </a>
+      <a class="hyh-q" href="javascript:;" data-toast="客服中心：9:00-21:00 在线">
+        <span class="hyh-ico" data-ico="headset"></span>客服中心
+      </a>
+      <a class="hyh-q" href="javascript:;" data-toast="奢侈品鉴定：权威机构出具报告">
+        <i class="hyh-red-dot"></i>
+        <span class="hyh-ico" data-ico="shield"></span>奢侈品鉴定
+      </a>
+    </nav>
+
+    <!-- 商品瀑布流 -->
+    <div class="hyh-waterfall hyh-waterfall--plain" data-products="mine"></div>
+  </main>
+
+  
+  <footer class="hyh-footer">
+    <p>转转二手交易平台 · 《高级网页设计I》三级项目</p>
+    <p>© 2026 黄煜涵 24002120519 · 教学演示站点，非真实交易</p>
+  </footer>
+
+  <div data-tabbar="mine"></div>
+</div>
+
+<script src="js/products.js"></script>
+<script src="js/api.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

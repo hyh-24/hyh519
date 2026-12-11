@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<!--
+  作者：黄煜涵
+  建立时间：2026-11-27
+  使用大模型：DeepSeek-V4.1-Flash
+  功能名称：三级项目·接口测试记录（真实请求本地后端，用于报告佐证截图）
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>转转项目 · 接口测试记录</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 28px 34px 34px;
+    background: #f5f6f8; color: #1f2329;
+    font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+  }
+  .hyh_title { font-size: 22px; font-weight: 700; margin: 0 0 6px; }
+  .hyh_sub { font-size: 13px; color: #8a9099; margin: 0 0 20px; }
+  .hyh_home { font-size: 12px; color: #ff5a2c; text-decoration: none; }
+  .hyh_item { background: #fff; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,.06); margin-bottom: 14px; overflow: hidden; }
+  .hyh_head { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-bottom: 1px solid #eef0f3; background: #fafbfc; }
+  .hyh_method { font-size: 12px; font-weight: 700; color: #fff; background: #22a06b; border-radius: 4px; padding: 2px 8px; }
+  .hyh_method.is_post { background: #2f7cf6; }
+  .hyh_path { font-size: 14px; font-family: Consolas, monospace; color: #1f2329; }
+  .hyh_code { margin-left: auto; font-size: 12px; color: #22a06b; font-weight: 700; }
+  .hyh_code.is_err { color: #e34d59; }
+  .hyh_body { margin: 0; padding: 12px 16px; font-family: Consolas, monospace; font-size: 13px; line-height: 1.55; white-space: pre-wrap; word-break: break-all; color: #2b2f36; }
+</style>
+</head>
+<body>
+  <a class="hyh_home" href="../index.html">← 返回首页</a>
+  <h1 class="hyh_title">转转项目 · 接口测试记录</h1>
+  <p class="hyh_sub">服务地址 http://localhost:8519　·　真实请求本地后端，下方为接口响应节选（长文本与长数组已截断）　　黄煜涵 24002120519</p>
+  <div id="hyh_list"></div>
+
+<script>
+  // 接口测试用例：方法、路径、请求体、是否携带 token
+  var hyh_cases = [
+    { method: 'GET', path: '/api/products?page=1&size=1' },
+    { method: 'GET', path: '/api/products/iphone-13-256' },
+    { method: 'GET', path: '/api/search?keyword=' + encodeURIComponent('相机') },
+    { method: 'POST', path: '/api/login', body: { phone: 'admin', password: 'admin123' } },
+    { method: 'GET', path: '/api/stats', needToken: true },
+    { method: 'GET', path: '/api/stats' }
+  ];
+
+  // 把响应对象渲染成一条接口记录卡片
+  function hyh_render(method, path, status, text) {
+    var el = document.createElement('div');
+    el.className = 'hyh_item';
+    el.innerHTML = '<div class="hyh_head">'
+      + '<span class="hyh_method' + (method === 'POST' ? ' is_post' : '') + '">' + method + '</span>'
+      + '<span class="hyh_path"></span>'
+      + '<span class="hyh_code' + (status === 200 ? '' : ' is_err') + '">HTTP ' + status + '</span>'
+      + '</div><pre class="hyh_body"></pre>';
+    el.querySelector('.hyh_path').textContent = decodeURIComponent(path);
+    el.querySelector('.hyh_body').textContent = text;
+    document.getElementById('hyh_list').appendChild(el);
+  }
+
+  // 压缩响应：只保留关键字段、长字符串截断、长数组只保留前 2 项，便于一页展示（内容仍来自真实响应）
+  var hyh_keep = ['code', 'message', 'data', 'list', 'total', 'page', 'size', 'id', 'title', 'price',
+    'token', 'user', 'nickname', 'role', 'name', 'value', 'date', 'totals', 'avgPrice',
+    'byCategory', 'recent', 'keyword', 'favorited', 'products', 'users', 'favorites'];
+
+  function hyh_compact(v) {
+    if (Array.isArray(v)) {
+      var arr = v.slice(0, 2).map(hyh_compact);
+      if (v.length > 2) arr.push('……（共 ' + v.length + ' 项）');
+      return arr;
+    }
+    if (v && typeof v === 'object') {
+      var o = {};
+      var keys = Object.keys(v);
+      var use = keys.length > 8 ? keys.filter(function (k) { return hyh_keep.indexOf(k) > -1; }) : keys;
+      for (var i = 0; i < use.length; i++) o[use[i]] = hyh_compact(v[use[i]]);
+      if (use.length < keys.length) o['……'] = '其余 ' + (keys.length - use.length) + ' 个字段略';
+      return o;
+    }
+    if (typeof v === 'string' && v.length > 46) return v.slice(0, 46) + '…';
+    return v;
+  }
+
+  // 依次执行全部用例：登录取 token 后，再验证带 token 与不带 token 的统计接口
+  (async function hyh_run() {
+    var hyh_token = '';
+    for (var i = 0; i < hyh_cases.length; i++) {
+      var c = hyh_cases[i];
+      var opt = { method: c.method, headers: {} };
+      if (c.body) {
+        opt.headers['Content-Type'] = 'application/json';
+        opt.body = JSON.stringify(c.body);
+      }
+      if (c.needToken && hyh_token) {
+        opt.headers['Authorization'] = 'Bearer ' + hyh_token;
+      }
+      var res = await fetch(c.path, opt);
+      var txt = await res.text();
+      if (c.path === '/api/login' && res.status === 200) {
+        try { hyh_token = JSON.parse(txt).data.token; } catch (e) {}
+      }
+      try { txt = JSON.stringify(hyh_compact(JSON.parse(txt)), null, 2); } catch (e) {}
+      hyh_render(c.method, c.path, res.status, txt);
+    }
+  })();
+</script>
+</body>
+</html>
